@@ -247,3 +247,15 @@ skills/
 ## 授權條款 (License)
 
 本專案採用 [MIT License](./LICENSE) 釋出，歡迎自由使用、改作與分享。
+
+---
+
+## 📮 聯絡與贊助 (Support)
+
+如果您喜歡這組 Obsidian Skills，歡迎透過以下方式聯繫作者或給予支持：
+
+* **作者**: Linkc
+* **個人網站**: [Linkc Portal](https://gavintux.github.io/yi/)
+* **Blog**: [Linkc's Blog](https://2blog.ilc.edu.tw/linkc/)
+
+<a href="https://www.buymeacoffee.com/gavintux" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
