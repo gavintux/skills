@@ -24,7 +24,7 @@ description: Expand unresolved [[wikilinks]] and empty Markdown notes in an Obsi
 ## 3. Environment Context（環境與路徑參數）
 
 * **Vault Root**: 動態偵測當前工作目錄（或依使用者指定／環境變數 `OBSIDIAN_VAULT` 為準）。
-* **Template Source**: 優先查找目標 Vault 的 `Templates/`，若無對應範本則退回使用本技能內建 `templates/`（命名規則為 `<Template Name>.md`）。
+* **Template Source**: 優先查找目標 Vault 的 `Templates/`，若無對應範本則退回使用本技能內建 `templates/`（命名規則為 `<Template Name>.md`；並於 `templates/Bases/` 附帶 `Books.base` 與 `Meetings.base` 供作者與人物範本嵌入檢視）。
 * **Output Destination**: 預設 `Notes/`（若目標 Vault 另有慣用原子筆記目錄，依使用者或 Vault 設定調整）。
 * **Safe Boundaries**:
   * 嚴禁主動修改或覆蓋任何既有手寫筆記與 `/wiki/` 頁面。

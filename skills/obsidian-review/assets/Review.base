@@ -1,0 +1,17 @@
+views:
+  - type: table
+    name: 表格
+    filters:
+      and:
+        - file.tags.contains("review")
+        - file.folder != "Templates/Journal"
+    order:
+      - file.name
+      - week
+      - month
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.ctime
+        direction: DESC

@@ -83,8 +83,8 @@ python3 <skill_dir>/scripts/inspect_vault.py --vault "<vault_root>" --format md
      - **開會參考資料 / 外部講義 / 簡報試算表 / 規範公文** → 視性質比對剪藏範本（如 `Templates/Clipping Template.md`）或筆記／專案範本（如 `Templates/Input/NoteTemplate.md`、`Templates/Project Template.md`）。
      - **隨手札記 / 靈感筆記 / 個人思考** → 優先查找筆記或靈感範本（如 `Templates/Input/NoteTemplate.md`、`Templates/Input/spark.md`、`Templates/Etc.md`）。
    - **⚠️ 缺口檢查（必要時先詢問）**：
-     - 如果找不到貼切的既有範本，或所選範本裡含有與 Vault 屬性規範衝突／`.obsidian/types.json` 尚未登錄的欄位：
-     - **先停下來詢問使用者**：說明缺口、列出 2–3 個最接近的既有範本，確認要「沿用既有範本」、「略過未登錄欄位」，還是「建立新範本／新增屬性」。
+     - 如果目標 Vault 的 `Templates/` 找不到貼切的既有範本（例如新建的 Vault），可優先提出本技能內建的起始範本（位於 `<skill_dir>/assets/templates/`，包含 `Meeting`、`Conference`、`Conference Session`、`Event`、`Clipping`、`Project`、`NoteTemplate`、`spark`）供使用者選擇是否沿用並複製至 Vault 的 `Templates/`。
+     - 若所選範本裡含有與 Vault 屬性規範衝突／`.obsidian/types.json` 尚未登錄的欄位，**先停下來詢問使用者**：說明缺口、列出 2–3 個最接近的既有範本，確認要「沿用既有範本」、「略過未登錄欄位」，還是「建立新範本／新增屬性」。
 2. **填入既有屬性（不造新欄、不腦補）**：
    - 僅保留範本與 Vault 規範允許的屬性鍵名。
    - 將 `{{date}}` 替換為文件實際日期（若原檔明確載有會議／研習日期）或當日日期（`YYYY-MM-DD`）。
@@ -133,5 +133,6 @@ python3 <skill_dir>/scripts/inspect_vault.py --vault "<vault_root>" --format md
 
 ## 參考資料（按需查閱）
 
+- **內建起始範本（供空白或新建 Vault 參考）**：位於 `assets/templates/`（`Meeting Template.md`、`Conference Template.md`、`Conference Session Template.md`、`Event Template.md`、`Clipping Template.md`、`Project Template.md`、`NoteTemplate.md`、`spark.md`）
 - **格式支援、轉換鏈與跨環境安裝指南**：讀取 `references/format-conversion.md`
 - **文件類型對照表、屬性清理規則與 Vault 分享客製指南**：讀取 `references/vault-conventions.md`

@@ -159,4 +159,4 @@ python3 <skill_dir>/scripts/write_card.py \
 
 - **手機拍照收件匣與 iOS 捷徑設定指南**：使用者詢問手機端怎麼拍、怎麼設捷徑時，讀取 `references/mobile-workflow.md`。
 - **完整屬性 Schema、Payload 格式與 `Cards.base` 檢視說明**：調整欄位、寫入 JSON Payload 或擴充 Base 檢視時，讀取 `references/schema-and-bases.md`。
-- **範本與 Base 原始資產**：位於 `assets/Card Template.md`、`assets/Cards.base`、`assets/00人脈名片總覽.md`。
+- **範本與 Base 原始資產**：位於 `assets/Card Template.md`、`assets/Cards.base`、`assets/Meetings.base`、`assets/00人脈名片總覽.md`。

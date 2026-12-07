@@ -6,9 +6,89 @@
 
 ---
 
-## 安裝方式 (Installation)
+## 安裝前準備工作 (Getting Started)
 
-透過 [Skills CLI (`npx skills`)](https://skills.sh/) 一鍵檢視與安裝：
+在安裝這 5 個 Skills 之前，建議先完成以下三項初始化步驟，讓你的 Obsidian Vault 具備完整的第二大腦目錄結構與 `find-skills` 下載能力。
+
+### 1. 安裝基礎軟體
+- 安裝 **Antigravity**（並以你的 Obsidian Vault 資料夾作為工作區開啟）
+- 安裝 **[Obsidian](https://obsidian.md/)**（使用 `Cards.base` 建議開啟 Obsidian Bases 功能）
+- 確認系統已安裝 **Python 3.9+** 與 **Node.js 18+**（供轉檔腳本與 `npx skills` 使用）
+
+### 2. 初始化 LLM-Wiki 第二大腦架構
+在 Antigravity 中開啟你的 Obsidian Vault 後，將以下 Prompt 貼給 Agent 執行，建立標準目錄架構、`agent.md` 權限規範與 `wiki/` 知識庫骨架：
+
+```text
+實作完全符合 Karpathy LLM-Wiki (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 理念的第二大腦系統，並完全適配我既有的 Obsidian Vault 目錄架構。
+
+請依照以下具體步驟逐步引導我完成初始化：
+
+【步驟 1：建立完整 Vault 目錄結構】
+請檢查並使用 Shell 命令（如 mkdir -p）或檔案工具，在專案目錄下建立以下標準目錄架構（若目錄已存在則保留，僅補齊缺失部分）：
+- 00inbox/
+- 01專案/DailySummaries/
+- 02領域/
+- 03資料/raw/
+- 03資料/Clippings/
+- 04檔案/
+- wiki/概念/
+- wiki/綜合/
+- Daily/
+- Notes/
+- Templates/
+- Attachment/
+
+【步驟 2：建立核心規格檔 agent.md】
+在 Vault 根目錄建立包含完整運作規則的 agent.md，明確規範以下核心原則：
+1. 目錄權限與邊界：
+   - 「讀寫區」：僅限 wiki/（包含 index.md、log.md、概念/、綜合/）。Agent 的所有百科生成、改寫與索引更新皆發生在此。
+   - 「受質輸入區（Ingest Sources）」：00inbox/、03資料/raw/、03資料/Clippings/、Daily/、Notes/。
+   - 「嚴格唯讀」：03資料/raw/ 與 03資料/Clippings/ 保存原始文本，Agent 絕不修改或覆寫。01專案/ 與 02領域/ 除非我明確指示，否則不隨意變更。
+2. 知識注入（Ingest）規範：
+   - 拒絕全文搬運：提煉出核心定義、邏輯架構與概念本質，濃縮比率維持在原文 10%～25%。
+   - 增量綜合（Incremental Synthesis）：處理新內容時，先比對 wiki/ 既有條目；若存在則以「增量整合」更新，嚴禁無預警覆蓋舊有脈絡；若不存在則新建條目。
+   - 衝突避讓：若 Notes/ 目錄中已存在同名個人筆記，則以 Notes/ 優先，wiki/ 應以雙向連結直接引用，避免在 wiki/概念/ 產生同名分裂檔案。
+   - 溯源規範：所有在 wiki/ 產生的條目，YAML Frontmatter 必須包含 sources: [指向 03資料/、00inbox/ 或 Daily/ 的雙向連結]、updated 日期與 categories: wiki。
+   - 連結語法：內文一律採用 Obsidian 標準雙向連結語法 [[條目名稱]]。
+
+【步驟 3：初始化 wiki/ 基礎檔案】
+在 wiki/ 目錄下建立初始骨架：
+1. wiki/index.md：作為全域知識地圖（MOC），建立主題分類架構（如教育領導、系統思考、資訊科技、生態觀察、個人修持等，可依個人領域調整），並保留動態條目索引區。
+2. wiki/log.md：建立變更日誌格式（包含日期、操作類型、來源檔案路徑、新增/更新之 Wiki 條目摘要）。
+
+【步驟 4：資料注入（Ingest）實戰示範】
+模擬一個真實情境：假設 03資料/Clippings/ 下有一篇長文剪藏，展示完整的注入流程：
+1. 讀取並提煉核心觀點。
+2. 在 wiki/概念/ 或 wiki/綜合/ 生成結構化條目（展示包含 YAML 溯源、[[雙向連結]] 的完整 Markdown 格式）。
+3. 展示如何自動將該條目註冊回 wiki/index.md。
+4. 展示在 wiki/log.md 寫入該次操作紀錄。
+
+請確認以上架構，並從「步驟 1：建立完整 Vault 目錄結構」開始執行指令並提供逐步輸出。從現在起，每一次互動皆受此 agent.md 規範約束。
+```
+
+### 3. 安裝 `find-skills`
+在 Antigravity 的 Agent 對話框中輸入：
+
+```text
+到 skills.sh 網站幫我下載 find-skills (到目前資料夾)
+```
+
+> 亦可於終端機直接安裝：`npx skills add vercel-labs/skills@find-skills`
+
+---
+
+## 安裝這 5 個 Skills (Installation)
+
+完成上方準備工作後，可使用以下任一方式安裝本倉庫的 Skills：
+
+### 方式 A：在 Antigravity Agent 中透過 `find-skills` 安裝
+直接對 Agent 輸入：
+
+```text
+幫我從 gavintux/skills 安裝這 5 個 Obsidian skills 到目前資料夾
+```
+
+### 方式 B：透過終端機 [Skills CLI (`npx skills`)](https://skills.sh/) 一鍵安裝
 
 ```bash
 # 列出本倉庫所有可用 Skills
@@ -25,7 +105,7 @@ npx skills add gavintux/skills --skill obsidian-daily-review -g
 npx skills add gavintux/skills --skill obsidian-review -g
 ```
 
-> 亦可透過 `find-skills` / `npx skills find` 搜尋：
+> 亦可透過 `npx skills find` 搜尋：
 > ```bash
 > npx skills find obsidian --owner gavintux
 > ```
@@ -54,6 +134,7 @@ npx skills add gavintux/skills --skill obsidian-review -g
   - `匯入 ~/Downloads/會議記錄.docx`
   - `匯入 ~/Downloads/研習簡報.pptx`
   - `匯入 ~/Downloads/專案資料夾 所有檔案`
+- **內建起始範本**：若你的 Vault `Templates/` 尚未建立範本，[`skills/vault-file-importer/assets/templates/`](./skills/vault-file-importer/assets/templates/) 附帶 8 份標準範本（Meeting、Conference、Conference Session、Event、Clipping、Project、NoteTemplate、spark）可直接沿用或複製至 Vault。
 - **環境需求**：Python 3（內建腳本採純標準函式庫；進階格式轉檔可選裝 LibreOffice / `markitdown[all]` / `pandoc`，詳見 [`skills/vault-file-importer/references/format-conversion.md`](./skills/vault-file-importer/references/format-conversion.md)）。
 
 ### 2. `obsidian-import-card` — 名片辨識與人脈管理
@@ -65,7 +146,7 @@ npx skills add gavintux/skills --skill obsidian-review -g
   - `匯入名片 ~/Downloads/card_front.heic ~/Downloads/card_back.heic`
   - `匯入名片 ~/Downloads/名片資料夾/`
   - `記錄再次見面：今天和王大明開會討論專案進度`
-- **初始化資產**：將 [`skills/obsidian-import-card/assets/`](./skills/obsidian-import-card/assets/) 內的 `Card Template.md`、`Cards.base` 與 `00人脈名片總覽.md` 複製到你的 Vault 對應目錄即可開箱使用。
+- **初始化資產**：將 [`skills/obsidian-import-card/assets/`](./skills/obsidian-import-card/assets/) 內的 `Card Template.md`、`Cards.base`、`Meetings.base` 與 `00人脈名片總覽.md` 複製到你的 Vault 對應目錄即可開箱使用。
 - **詳細說明**：見 [`skills/obsidian-import-card/README.md`](./skills/obsidian-import-card/README.md)。
 
 ### 3. `obsidian-wikilink-expander` — 雙向連結詞條擴充器
@@ -76,7 +157,7 @@ npx skills add gavintux/skills --skill obsidian-review -g
   - `解釋 @某篇筆記.md`
   - `解釋 某篇筆記.md`
   - `expand wikilinks in Note.md`
-- **內建範本**：位於 [`skills/obsidian-wikilink-expander/templates/`](./skills/obsidian-wikilink-expander/templates/)，包含 Book、Author、People、Trip、Attraction、Place、States、Nouns 等 8 種範本（若 Vault 的 `Templates/` 已有同名範本則優先使用）。
+- **內建範本與 Bases**：位於 [`skills/obsidian-wikilink-expander/templates/`](./skills/obsidian-wikilink-expander/templates/)，包含 Book、Author、People、Trip、Attraction、Place、States、Nouns 等 8 種範本，以及 `Bases/Books.base` 與 `Bases/Meetings.base`（若 Vault 的 `Templates/` 已有同名範本則優先使用）。
 
 ### 4. `obsidian-daily-review` — 每日收件匣靈感彙整
 
@@ -98,7 +179,7 @@ npx skills add gavintux/skills --skill obsidian-review -g
   - 日誌：`復盤` / `復盤今日` / `復盤 2026-12-01`
   - 週誌：`復盤本週` / `復盤週誌 2026-W49`
   - 月誌：`復盤本月` / `復盤月誌 2026-12`
-- **內建範本**：位於 [`skills/obsidian-review/assets/`](./skills/obsidian-review/assets/)（若 Vault 已有 `Templates/Journal/*.md` 則自動優先採用）。
+- **內建範本與 Base**：位於 [`skills/obsidian-review/assets/`](./skills/obsidian-review/assets/)（包含 `Daily-Review.md`、`Weekly-Review.md`、`Monthly-Review.md` 與 `Review.base`；若 Vault 已有 `Templates/Journal/*.md` 則自動優先採用）。
 - **選用整合（Google Calendar & Tasks）**：
   ```bash
   python3 -m venv skills/obsidian-review/scripts/.venv
@@ -116,6 +197,7 @@ npx skills add gavintux/skills --skill obsidian-review -g
 
 ```text
 YourVault/
+├── agent.md                  # LLM-Wiki 運作規則與目錄權限規格
 ├── 00inbox/                  # 收件匣（obsidian-daily-review / obsidian-import-card 使用）
 │   ├── cards/                # 手機名片拍照收件匣
 │   └── _archive/             # 自動封存區
@@ -123,9 +205,19 @@ YourVault/
 │   └── DailySummaries/       # obsidian-daily-review 輸出位置
 ├── 02領域/
 │   └── 人脈名片/              # obsidian-import-card 輸出位置
-├── Attachment/cards/         # 名片圖片歸檔位置
+├── 03資料/
+│   ├── raw/                  # 原始素材（LLM-Wiki 唯讀輸入區）
+│   └── Clippings/            # 網頁剪藏（LLM-Wiki 唯讀輸入區）
+├── 04檔案/                   # 封存專案與歷史資料
+├── wiki/
+│   ├── index.md              # LLM-Wiki 全域知識地圖（MOC）
+│   ├── log.md                # LLM-Wiki 變更日誌
+│   ├── 概念/                  # 概念條目
+│   └── 綜合/                  # 跨主題綜合條目
+├── Daily/                    # 每日筆記
 ├── Notes/                    # 原子筆記與復盤日誌輸出位置
-└── Templates/                # 自訂筆記範本與 Bases 視圖
+├── Templates/                # 自訂筆記範本與 Bases 視圖
+└── Attachment/cards/         # 名片圖片歸檔位置
 ```
 
 ---
