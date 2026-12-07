@@ -1,0 +1,157 @@
+# Obsidian Agent Skills (`gavintux/skills`)
+
+> A curated collection of **Agent Skills** for **Obsidian** workflows — multi-format file importing, business card CRM, wikilink expansion, daily inbox synthesis, and low-entropy periodic reviews.
+>
+> 一套專為 **Obsidian** 知識庫打造的 AI Agent Skills 集合，涵蓋外部文件轉檔匯入、名片拍照建檔、雙向連結詞條擴充、每日收件匣彙整與日／週／月深度復盤，遵循 [Agent Skills](https://agentskills.io/) 開放標準，相容 Claude Code、Gemini CLI、Cursor、Antigravity 等 AI 工具。
+
+---
+
+## 安裝方式 (Installation)
+
+透過 [Skills CLI (`npx skills`)](https://skills.sh/) 一鍵檢視與安裝：
+
+```bash
+# 列出本倉庫所有可用 Skills
+npx skills add gavintux/skills --list
+
+# 互動式安裝本倉庫 Skills
+npx skills add gavintux/skills
+
+# 全域安裝單一 Skill（範例）
+npx skills add gavintux/skills --skill vault-file-importer -g
+npx skills add gavintux/skills --skill obsidian-import-card -g
+npx skills add gavintux/skills --skill obsidian-wikilink-expander -g
+npx skills add gavintux/skills --skill obsidian-daily-review -g
+npx skills add gavintux/skills --skill obsidian-review -g
+```
+
+> 亦可透過 `find-skills` / `npx skills find` 搜尋：
+> ```bash
+> npx skills find obsidian --owner gavintux
+> ```
+
+---
+
+## 收錄 Skills 一覽 (Included Skills)
+
+| Skill | 功能簡介 | 主要特色 | 適用情境 |
+| :--- | :--- | :--- | :--- |
+| **[`vault-file-importer`](./skills/vault-file-importer/SKILL.md)** | 外部文件／資料夾轉檔匯入 Obsidian | 支援 PDF、DOC/DOCX、ODT、RTF、XLS/XLSX/ODS/CSV、PPT/PPTX/ODP、HTML；**動態偵測目標 Vault 屬性與範本**，忠實轉檔不改寫原文 | 匯入會議紀錄、研習講義、公文、簡報與批次資料夾 |
+| **[`obsidian-import-card`](./skills/obsidian-import-card/SKILL.md)** | 名片照片辨識與人脈管理 | 多模態辨識單張／雙面／批次名片照（支援 iPhone HEIC）；自動偵測重複聯絡人並轉為「再次見面」紀錄；附 Obsidian Bases (`Cards.base`) | 手機拍名片同步收件匣、電腦批次建檔、人脈互動追蹤 |
+| **[`obsidian-wikilink-expander`](./skills/obsidian-wikilink-expander/SKILL.md)** | 雙向連結詞條與空白筆記自動擴充 | 掃描筆記中未建立的 `[[Wikilinks]]` 或空白檔，全庫防重檢查後依類別（書名、作者、人物、景點、地點、狀態、概念等）套用範本建檔 | 快速補齊原子筆記與未建檔的雙向連結概念卡 |
+| **[`obsidian-daily-review`](./skills/obsidian-daily-review/SKILL.md)** | 每日收件匣靈感與語音隨記彙整 | 掃描 `00inbox/` 當日或指定日期筆記，分類提煉、標註 SOP 候選與 1–3 項高槓桿行動，支援同日增量追加與安全封存 | 每日清空 Inbox、整理語音轉文字碎片靈感 |
+| **[`obsidian-review`](./skills/obsidian-review/SKILL.md)** | 日／週／月週期閉環復盤 | 整合 Obsidian Vault 變更筆記與選用的 Google Calendar / Tasks，依收穫心態、一事深盤、3 日滯留待辦斷捨離原則生成精煉復盤 | 每日晚間復盤、每週／每月回顧與行動校準 |
+
+---
+
+## 各 Skill 快速使用指南 (Quick Start)
+
+### 1. `vault-file-importer` — 外部檔案轉檔匯入
+
+不綁定特定 Vault 結構，執行時會自動掃描你的 `.obsidian/types.json`、`Templates/` 與資料夾架構，寫入前會顯示預覽供確認。
+
+- **觸發指令範例**：
+  - `匯入 ~/Downloads/會議記錄.docx`
+  - `匯入 ~/Downloads/研習簡報.pptx`
+  - `匯入 ~/Downloads/專案資料夾 所有檔案`
+- **環境需求**：Python 3（內建腳本採純標準函式庫；進階格式轉檔可選裝 LibreOffice / `markitdown[all]` / `pandoc`，詳見 [`skills/vault-file-importer/references/format-conversion.md`](./skills/vault-file-importer/references/format-conversion.md)）。
+
+### 2. `obsidian-import-card` — 名片辨識與人脈管理
+
+支援手機拍照同步至收件匣（`00inbox/cards/`）或直接匯入電腦圖片，並內附 Obsidian Bases 多維檢視設定。
+
+- **觸發指令範例**：
+  - `處理收件匣名片`
+  - `匯入名片 ~/Downloads/card_front.heic ~/Downloads/card_back.heic`
+  - `匯入名片 ~/Downloads/名片資料夾/`
+  - `記錄再次見面：今天和王大明開會討論專案進度`
+- **初始化資產**：將 [`skills/obsidian-import-card/assets/`](./skills/obsidian-import-card/assets/) 內的 `Card Template.md`、`Cards.base` 與 `00人脈名片總覽.md` 複製到你的 Vault 對應目錄即可開箱使用。
+- **詳細說明**：見 [`skills/obsidian-import-card/README.md`](./skills/obsidian-import-card/README.md)。
+
+### 3. `obsidian-wikilink-expander` — 雙向連結詞條擴充器
+
+掃描目標筆記中的所有 `[[雙向連結]]`（自動去除別名與錨點），排除 Vault 內已存在的同名筆記後，自動判斷實體類別並套用對應範本建立原子筆記。
+
+- **觸發指令範例**：
+  - `解釋 @某篇筆記.md`
+  - `解釋 某篇筆記.md`
+  - `expand wikilinks in Note.md`
+- **內建範本**：位於 [`skills/obsidian-wikilink-expander/templates/`](./skills/obsidian-wikilink-expander/templates/)，包含 Book、Author、People、Trip、Attraction、Place、States、Nouns 等 8 種範本（若 Vault 的 `Templates/` 已有同名範本則優先使用）。
+
+### 4. `obsidian-daily-review` — 每日收件匣靈感彙整
+
+掃描 Vault 收件匣（預設 `00inbox/`）中符合指定日期的 Markdown 筆記，產出結構化彙整並將原始筆記安全封存至 `_archive/YYYY-MM/`，支援同日多次增量追加。
+
+- **觸發指令範例**：
+  - `彙整今日` / `整理今日靈感` / `daily review`
+  - `彙整 2026-12-01` / `整理昨天`
+- **獨立 CLI 腳本**：
+  ```bash
+  python3 skills/obsidian-daily-review/scripts/process_inbox.py --vault "/path/to/your/vault" --date 2026-12-01 --dry-run
+  ```
+
+### 5. `obsidian-review` — 日／週／月週期閉環復盤
+
+結合 Vault 近期異動筆記、前 3 期復盤紀錄與選用的 Google Calendar / Tasks，產出 3 分鐘可讀完的結構化復盤日誌；執行日復盤時會自動先串接 `obsidian-daily-review` 處理未彙整的收件匣筆記。
+
+- **觸發指令範例**：
+  - 日誌：`復盤` / `復盤今日` / `復盤 2026-12-01`
+  - 週誌：`復盤本週` / `復盤週誌 2026-W49`
+  - 月誌：`復盤本月` / `復盤月誌 2026-12`
+- **內建範本**：位於 [`skills/obsidian-review/assets/`](./skills/obsidian-review/assets/)（若 Vault 已有 `Templates/Journal/*.md` 則自動優先採用）。
+- **選用整合（Google Calendar & Tasks）**：
+  ```bash
+  python3 -m venv skills/obsidian-review/scripts/.venv
+  skills/obsidian-review/scripts/.venv/bin/pip install -r skills/obsidian-review/scripts/requirements.txt
+  # 放入自行申請的 Google OAuth 桌面憑證 credentials.json 後執行：
+  skills/obsidian-review/scripts/.venv/bin/python skills/obsidian-review/scripts/fetch_google_data.py --reauth
+  ```
+  > 切勿將個人 `credentials.json` 或 `token.json` 提交至公開倉庫。
+
+---
+
+## 客製化與建議 Vault 結構 (Customization)
+
+本倉庫中的部分 Skill 預設遵循 **PARA + 統一小寫英文屬性** 的 Obsidian 慣例（亦可透過環境變數 `OBSIDIAN_VAULT` 或修改對應 `SKILL.md` 彈性調整）：
+
+```text
+YourVault/
+├── 00inbox/                  # 收件匣（obsidian-daily-review / obsidian-import-card 使用）
+│   ├── cards/                # 手機名片拍照收件匣
+│   └── _archive/             # 自動封存區
+├── 01專案/
+│   └── DailySummaries/       # obsidian-daily-review 輸出位置
+├── 02領域/
+│   └── 人脈名片/              # obsidian-import-card 輸出位置
+├── Attachment/cards/         # 名片圖片歸檔位置
+├── Notes/                    # 原子筆記與復盤日誌輸出位置
+└── Templates/                # 自訂筆記範本與 Bases 視圖
+```
+
+---
+
+## 倉庫結構 (Repository Layout)
+
+```text
+skills/
+├── obsidian-daily-review/       # 每日收件匣靈感彙整
+├── obsidian-import-card/        # 名片照片辨識與人脈管理
+├── obsidian-review/             # 日／週／月週期閉環復盤
+├── obsidian-wikilink-expander/  # 雙向連結詞條與空白筆記擴充
+└── vault-file-importer/         # 多格式外部檔案轉檔匯入
+```
+
+---
+
+## 環境需求 (Prerequisites)
+
+- **Obsidian**（使用 `Cards.base` 需支援 Obsidian Bases 功能）
+- **Python 3.9+**（多數腳本僅使用標準函式庫）
+- **Node.js 18+**（用於執行 `npx skills` CLI）
+- 任一相容 Agent Skills 的 AI 工具（Claude Code、Gemini CLI、Cursor、Antigravity 等）
+
+---
+
+## 授權條款 (License)
+
+本專案採用 [MIT License](./LICENSE) 釋出，歡迎自由使用、改作與分享。

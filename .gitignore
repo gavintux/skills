@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Backups & temp files
+*.bak
+*.bak_*
+*-bak
+*-bak.*
+*_bak*
+*.tmp
+
+# Credentials & Secrets (NEVER commit)
+**/credentials.json
+**/token.json
+.env
+.env.*

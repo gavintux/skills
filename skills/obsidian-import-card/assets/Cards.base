@@ -1,0 +1,176 @@
+filters:
+  and:
+    - file.inFolder("02領域/人脈名片")
+    - file.ext == "md"
+    - '!file.name.contains("Template")'
+    - '!file.name.startsWith("00")'
+formulas:
+  met_count: 'if(met_dates, list(met_dates).length, if(first_met, 1, 0))'
+  days_since_met: 'if(last, (today() - date(last)).days.round(0), "")'
+properties:
+  file.name:
+    displayName: 姓名
+  note.type:
+    displayName: 分類
+  note.org:
+    displayName: 組織
+  note.department:
+    displayName: 部門
+  note.title:
+    displayName: 職稱
+  note.mobile:
+    displayName: 手機
+  note.phone:
+    displayName: 市話
+  note.line_id:
+    displayName: LINE
+  note.email:
+    displayName: Email
+  note.loc:
+    displayName: 地區
+  note.topics:
+    displayName: 專長領域
+  note.introduced_by:
+    displayName: 介紹人
+  note.first_met:
+    displayName: 初次見面
+  note.last:
+    displayName: 最近見面
+  note.met_context:
+    displayName: 初次場景
+  note.created:
+    displayName: 建立日期
+  note.updated:
+    displayName: 修改日期
+  note.description:
+    displayName: 備註摘要
+  formula.met_count:
+    displayName: 見面次數
+  formula.days_since_met:
+    displayName: 未聯繫天數
+views:
+  - type: table
+    name: 全部名片
+    order:
+      - file.name
+      - type
+      - org
+      - title
+      - mobile
+      - line_id
+      - last
+      - formula.met_count
+      - formula.days_since_met
+      - description
+    sort:
+      - property: last
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 120
+      note.type: 140
+      note.org: 160
+      note.title: 120
+      note.mobile: 130
+      note.description: 240
+  - type: table
+    name: 依分類檢視
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - org
+      - title
+      - mobile
+      - email
+      - last
+      - formula.met_count
+      - description
+    sort:
+      - property: last
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: 名片牆
+    image: note.cover
+    imageFit: contain
+    cardSize: 280
+    order:
+      - file.name
+      - type
+      - org
+      - title
+      - mobile
+      - last
+      - description
+    sort:
+      - property: last
+        direction: DESC
+  - type: table
+    name: 近期見面
+    order:
+      - file.name
+      - last
+      - first_met
+      - formula.met_count
+      - met_context
+      - org
+      - title
+      - type
+      - description
+    sort:
+      - property: last
+        direction: DESC
+    limit: 30
+  - type: table
+    name: 依地區與專長
+    order:
+      - file.name
+      - loc
+      - topics
+      - org
+      - title
+      - type
+      - introduced_by
+      - description
+    sort:
+      - property: loc
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 久未聯繫（超過90天）
+    filters:
+      and:
+        - '!last.isEmpty()'
+        - '(today() - date(last)).days > 90'
+    order:
+      - file.name
+      - type
+      - org
+      - title
+      - last
+      - formula.days_since_met
+      - formula.met_count
+      - description
+    sort:
+      - property: last
+        direction: ASC
+  - type: table
+    name: 依單一分類篩選
+    filters:
+      and:
+        - list(type).contains(this)
+    order:
+      - file.name
+      - org
+      - title
+      - mobile
+      - last
+      - description
+    sort:
+      - property: last
+        direction: DESC
