@@ -122,6 +122,16 @@ run_count: 1
    - **刪除模式（可選）**：若使用者明確指定「刪除原始筆記」，則將檔案移至 `.trash/`。
 3. **完成回報**：提供總結（「已完成 `{target_date}` 的靈感彙整，本次處理 N 篇，累計 M 篇，來源筆記已移至封存資料夾」）。
 
+## 搭配 Apple 捷徑（語音聽寫 + Gemini 校對快速收集靈感）
+
+本 Skill 隨附已去敏且重新簽章的 Apple 捷徑檔 [`assets/靈感.shortcut`](./assets/%E9%9D%88%E6%84%9F.shortcut)（已移除原始 API Key 與個人裝置路徑，並內建匯入設定引導），讓你在 iPhone、iPad 或 Mac 上透過語音聽寫、交由 Gemini 2.5 Flash 自動校對錯字與標點後，一鍵存為 Markdown 筆記至收件匣（`00inbox/`）：
+
+1. 下載 [`assets/靈感.shortcut`](./assets/%E9%9D%88%E6%84%9F.shortcut)，在 iPhone／iPad／Mac 上點擊開啟並加入「捷徑（Shortcuts）」App。
+2. 匯入時系統會自動引導設定兩項參數：
+   - **Gemini API Key**：將網址末尾的 `YOUR_GEMINI_API_KEY` 替換為你自己的 [Google AI Studio](https://aistudio.google.com/apikey) Gemini API Key（若未填寫或離線，捷徑仍會自動退回儲存原始語音聽寫文字）。
+   - **儲存資料夾**：選擇你的 Obsidian Vault 收件匣資料夾（預設 `00inbox/`）。
+3. 日常隨時啟動「靈感」捷徑口述想法，待同步回 Vault 後對 Agent 說「彙整今日」或「整理今日靈感」即可自動完成整理與歸檔。
+
 ## 獨立 CLI 腳本（選用）
 
 若想透過排程或命令列執行，可使用 `scripts/process_inbox.py`：

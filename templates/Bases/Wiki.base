@@ -1,0 +1,44 @@
+filters:
+  and:
+    - note.categories.contains(link("Wiki"))
+    - '!file.name.contains("Template")'
+properties:
+  file.name:
+    displayName: Title
+  note.status:
+    displayName: Status
+  note.topics:
+    displayName: Topics
+  note.created:
+    displayName: Created
+  note.updated:
+    displayName: Updated
+  note.sources:
+    displayName: Sources
+views:
+  - type: table
+    name: All Wiki
+    order:
+      - file.name
+      - status
+      - topics
+      - updated
+      - created
+      - sources
+    sort:
+      - property: updated
+        direction: DESC
+      - property: created
+        direction: DESC
+  - type: table
+    name: Evergreen
+    filters:
+      and:
+        - note.status == "🌲"
+    order:
+      - file.name
+      - topics
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

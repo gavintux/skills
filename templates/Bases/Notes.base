@@ -1,0 +1,40 @@
+filters:
+  and:
+    - note.categories.contains(link("Notes"))
+    - '!file.name.contains("Template")'
+    - '!file.inFolder("Templates")'
+properties:
+  file.name:
+    displayName: Title
+  note.status:
+    displayName: Status
+  note.topics:
+    displayName: Topics
+  note.created:
+    displayName: Created
+  note.tags:
+    displayName: Tags
+views:
+  - type: table
+    name: All Notes
+    order:
+      - file.name
+      - status
+      - topics
+      - tags
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Evergreen
+    filters:
+      and:
+        - note.status == "🌲"
+    order:
+      - file.name
+      - topics
+      - created
+    sort:
+      - property: created
+        direction: DESC

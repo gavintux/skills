@@ -166,6 +166,7 @@ npx skills add gavintux/skills --skill obsidian-review -g
 - **觸發指令範例**：
   - `彙整今日` / `整理今日靈感` / `daily review`
   - `彙整 2026-12-01` / `整理昨天`
+- **隨附 Apple 捷徑（iOS / iPadOS / macOS）**：[`skills/obsidian-daily-review/assets/靈感.shortcut`](./skills/obsidian-daily-review/assets/%E9%9D%88%E6%84%9F.shortcut) — 支援語音聽寫並呼叫 Gemini 2.5 Flash 自動校對錯字與標點後存入 `00inbox/`（已去敏並內建匯入設定引導，匯入時填入你自己的 Gemini API Key 與選擇 Vault 的 `00inbox/` 資料夾即可使用；若無 Key 亦會自動保存原始聽寫文字）。
 - **獨立 CLI 腳本**：
   ```bash
   python3 skills/obsidian-daily-review/scripts/process_inbox.py --vault "/path/to/your/vault" --date 2026-12-01 --dry-run
@@ -222,15 +223,148 @@ YourVault/
 
 ---
 
+## 初學者開箱範本包 (Starter Templates & Bases)
+
+為了讓剛接觸 Obsidian 的使用者不必從零摸索 YAML 屬性、範本結構與 Bases 資料庫語法，本倉庫在 [`templates/`](./templates/) 目錄中精選了 **22 份常用 Markdown 筆記範本**與 **11 份開箱即用的 Obsidian Bases 視圖**。
+
+> **快速套用方式**：將本倉庫的 [`templates/`](./templates/) 內容完整複製到你 Vault 中的 `Templates/` 資料夾（保留 `Input/` 與 `Bases/` 子資料夾），並在 Obsidian 的「核心外掛 → 模板」將範本資料夾設為 `Templates` 即可開箱使用。
+
+### 1. 日常記錄與自我覺察
+| 範本檔案 | 用途說明 |
+| :--- | :--- |
+| [`Daily Note Template.md`](./templates/Daily%20Note%20Template.md) | **每日筆記範本**：包含天氣／農曆等 DayInfo、晨間八宮格日記、**Habit Tracker 21** 習慣追蹤區塊，以及自動關聯當日筆記的 `![[Daily.base]]`。 |
+| [`Daily-morning-writing.md`](./templates/Daily-morning-writing.md) | **晨間三問**：透過「感謝、讓今天更好、正向自我肯定」三個提問開啟一天。 |
+| [`Daily-night-writing.md`](./templates/Daily-night-writing.md) | **晚間三問**：睡前紀錄今日好事、可改善之處與幸福時刻。 |
+| [`Awareness_覺知筆記.md`](./templates/Awareness_%E8%A6%BA%E7%9F%A5%E7%AD%86%E8%A8%98.md) | **一日覺知筆記**：整理一日記要、今日收穫的禮物與寫給自己的信。 |
+| [`Reflection_反思筆記.md`](./templates/Reflection_%E5%8F%8D%E6%80%9D%E7%AD%86%E8%A8%98.md) | **結構化深度反思**：引導拆解「發生過的事 → 瞬間思考與行動 → 重新賦予意義與新行動」。 |
+
+### 2. 知識管理、專案與創作
+| 範本檔案 | 用途說明 |
+| :--- | :--- |
+| [`NoteTemplate.md`](./templates/NoteTemplate.md) | **通用原子筆記**：標準小寫 YAML 屬性與 `🌱` 狀態起手式，適合各種日常概念筆記。 |
+| [`Zettelkasten.md`](./templates/Zettelkasten.md) | **卡片盒筆記**：內含 `🌱 → 🌞 → 🌲` 知識成熟度、觀點／案例／總結／擴展連結與參考來源區塊。 |
+| [`spark.md`](./templates/spark.md) | **靈光一閃隨手記**：極簡屬性與 `inbox/spark` 標籤，適合丟入 `00inbox/` 搭配 `obsidian-daily-review` 彙整。 |
+| [`Project Template.md`](./templates/Project%20Template.md) | **專案管理範本**：追蹤專案類型、組織、起迄年份、狀態與相關網址。 |
+| [`Meeting Template.md`](./templates/Meeting%20Template.md) | **會議紀錄範本**：記錄與會人員、地點、組織與討論主題，方便透過反向連結串起人脈與專案。 |
+| [`Clipping Template.md`](./templates/Clipping%20Template.md) | **網頁剪藏範本**：搭配 Obsidian Web Clipper 與 `03資料/Clippings/`，作為 LLM-Wiki 的標準輸入素材。 |
+| [`Quote Template.md`](./templates/Quote%20Template.md) | **金句摘錄範本**：收藏觸動人心的名言佳句，記錄出處、來源與主題。 |
+| [`Post Template.md`](./templates/Post%20Template.md) | **文章寫作範本**：規劃部落格或電子報草稿，適合搭配 **Digital Garden** 公開發佈。 |
+
+### 3. 多元學習輸入（`templates/Input/`）
+依不同知識來源預設好 `source_type` 圖示分類（`📥/▶️`、`📥/🎬`、`📥/✨`、`📥/📚`、`📥/📔`），方便日後篩選與統計學習來源：
+- [`Input/Note01-YouTube.md`](./templates/Input/Note01-YouTube.md) — YouTube 影片筆記
+- [`Input/Note02-網路課程.md`](./templates/Input/Note02-%E7%B6%B2%E8%B7%AF%E8%AA%B2%E7%A8%8B.md) — 線上課程筆記
+- [`Input/Note03-AI筆記.md`](./templates/Input/Note03-AI%E7%AD%86%E8%A8%98.md) — AI 對話與研究摘要筆記
+- [`Input/Note04-書籍閱讀.md`](./templates/Input/Note04-%E6%9B%B8%E7%B1%8D%E9%96%B1%E8%AE%80.md) — 實體書／電子書閱讀筆記
+- [`Input/Note05-研究論文.md`](./templates/Input/Note05-%E7%A0%94%E7%A9%B6%E8%AB%96%E6%96%87.md) — 論文與深度閱讀筆記
+
+### 4. 生活與興趣紀錄
+- [`Movie Template.md`](./templates/Movie%20Template.md) — 電影觀後紀錄（導演、演員、評分、觀影日期）
+- [`Podcast Episode Template.md`](./templates/Podcast%20Episode%20Template.md) — Podcast 單集筆記（節目、來賓、連結與心得）
+- [`Recipe Template.md`](./templates/Recipe%20Template.md) — 食譜筆記（Ingredients / Directions / Notes）
+- [`Restaurant Template.md`](./templates/Restaurant%20Template.md) — 餐廳口袋名單（含地點、座標 `coordinates` 與評分，可搭配 **Maps** 外掛）
+
+### 5. 開箱即用 Obsidian Bases 資料庫視圖（`templates/Bases/`）
+啟用 Obsidian 核心外掛 **Bases** 後，可直接開啟或以 `![[xxx.base]]` 嵌入任何筆記作為動態總覽儀表板：
+- [`Daily.base`](./templates/Bases/Daily.base) — 每日筆記關聯清單（自動抓取當日建立或連結的筆記，已內建於 `Daily Note Template.md`）
+- [`Notes.base`](./templates/Bases/Notes.base) — 所有筆記與常青筆記（`status == "🌲"`）篩選視圖
+- [`Wiki.base`](./templates/Bases/Wiki.base) — **LLM-Wiki** 條目總覽（依更新時間排序，附常青條目視圖）
+- [`Projects.base`](./templates/Bases/Projects.base) — 專案清單總覽
+- [`Clippings.base`](./templates/Bases/Clippings.base) — 網頁剪藏清單與依作者檢視
+- [`Zettelkasten.base`](./templates/Bases/Zettelkasten.base) — 卡片盒筆記總覽
+- [`Journal.base`](./templates/Bases/Journal.base) — 日記與晨晚間書寫總覽
+- [`People.base`](./templates/Bases/People.base) — 人物清單（內含自動計算年齡的 Bases Formula 範例）
+- [`Backlinks.base`](./templates/Bases/Backlinks.base) — 通用反向連結表格視圖（適合嵌入 MOC 主題索引頁）
+- [`Map.base`](./templates/Bases/Map.base) — 地點與餐廳地圖視圖（示範搭配 **Maps** 外掛與座標屬性）
+- [`Everything.base`](./templates/Bases/Everything.base) — 全庫檔案列表與圖片 Cards 卡片檢視範例
+
+---
+
+## 推薦搭配的 Obsidian 外掛程式 (Recommended Obsidian Plugins)
+
+為了讓本倉庫的 Skills 與 LLM-Wiki 第二大腦發揮最大效益，建議在 Obsidian 中安裝以下社群外掛（Community Plugins）：
+
+| # | 外掛名稱 | 推薦用途與說明 |
+| :---: | :--- | :--- |
+| 01 | **Calendar** | 在側邊欄提供月曆檢視，點擊日期即可快速建立或跳轉至對應的每日筆記（`Daily/`），方便搭配復盤工作流。 |
+| 02 | **Templater** | 進階範本引擎，支援動態日期、變數與腳本語法，大幅強化 `Templates/` 的自動化建檔能力。 |
+| 03 | **Dataview** | 將筆記中的 YAML 屬性（Frontmatter）與待辦任務轉為動態表格與清單，打造個人知識庫儀表板。 |
+| 04 | **Terminal** | 直接在 Obsidian 視窗內開啟終端機，不需切換視窗即可執行 `npx skills`、AI CLI 或自動化腳本。 |
+| 05 | **Minimal Theme Settings** | 搭配 **Minimal** 主題進行版面寬度、卡片視圖（Cards）與配色細節微調，提升長文閱讀與管理體驗。 |
+| 06 | **Maps** | 結合筆記中的地點與座標屬性，在地圖上視覺化呈現行程、景點與拜訪紀錄（適合搭配 `Trip`、`Attraction`、`Place` 範本）。 |
+| 07 | **Habit Tracker 21** | 21 天習慣追蹤外掛，輕鬆在每日筆記或總覽頁中視覺化記錄日常習慣養成進度。 |
+| 08 | **Digital Garden** | 一鍵將指定的 Obsidian 筆記發佈為個人數位花園網站，方便公開分享 `wiki/` 累積的知識結晶。 |
+
+> **延伸推薦（選用）**：
+> - **Obsidian Web Clipper**（瀏覽器擴充功能）：官方網頁剪藏工具，可直接將網頁文章轉存為乾淨的 Markdown 至 `03資料/Clippings/`，作為 LLM-Wiki 的主要輸入來源。
+> - **Excalidraw**：在 Obsidian 內檢視與編輯手繪風格架構圖／流程圖，與 `excalidraw-diagram` Skill 搭配效果最佳。
+> - **Periodic Notes**：擴充原生每日筆記功能，支援週誌（Weekly）與月誌（Monthly），與 `obsidian-review` 的日／週／月閉環復盤無縫銜接。
+> - **QuickAdd**：設定快捷鍵快速捕捉靈感寫入 `00inbox/`，大幅降低日常收集阻力。
+
+---
+
+## 推薦搭配的其他 Skills (Recommended Companion Skills)
+
+除了本倉庫收錄的 5 個 Skills 外，推薦一併安裝以下生態系 Skills，補齊 CLI 操作、網頁擷取、Bases 視圖、視覺化圖表與白板創作能力：
+
+| # | Skill 名稱 | 功能與搭配情境 |
+| :---: | :--- | :--- |
+| 01 | **`obsidian-agent-client`** | 在 Obsidian 內透過 Agent Client 串接與協作 AI Agent，打造無縫的知識庫對話體驗。 |
+| 02 | **`obsidian-cli`** | 透過 Obsidian CLI 讀取、建立、搜尋與管理筆記、任務與屬性，讓 Agent 更穩定地操作 Vault。 |
+| 03 | **`defuddle`** | 從 HTML 網頁精準萃取乾淨的 Markdown 正文，適合整理網頁剪藏素材至 `03資料/Clippings/`。 |
+| 04 | **`obsidian-bases`** | 建立與編輯 Obsidian Bases（`.base`）資料庫視圖、篩選器、公式與摘要（呼應 `Cards.base`、`Review.base`）。 |
+| 05 | **`obsidian-markdown`** | 精準撰寫與維護 Obsidian Flavored Markdown（雙向連結、嵌入、Callouts、Properties 等語法）。 |
+| 06 | **`excalidraw-diagram`** | 將文字或概念自動轉換為 Excalidraw 圖表（支援 Obsidian `.md`、標準 `.excalidraw` 與動畫模式）。 |
+| 07 | **`mermaid-visualizer`** | 將複雜流程、系統架構與心智圖轉化為語法正確的專業 Mermaid 圖表，直接嵌入筆記中。 |
+| 08 | **`obsidian-canvas-creator`** | 依文字內容自動生成 Obsidian Canvas 白板（支援心智圖與自由佈局），快速完成空間化整理。 |
+
+> **延伸推薦（選用）**：
+> - **`json-canvas`**：進階建立與編輯標準 JSON Canvas（`.canvas`）節點、群組與連線。
+> - **`markitdown`**：將 PDF、Word、Excel、PowerPoint 等格式轉換為 Markdown，與 `vault-file-importer` 相輔相成。
+> - **`wiki-manager`**：專為 LLM-Wiki 知識庫打造的維運 Skill，支援來源注入（Ingest）、知識編譯（Compile）與品質巡檢（Lint / Audit）。
+> - **快速安裝提示**：可直接在 Agent 對話框中請 `find-skills` 協助搜尋安裝，或於終端機執行 `npx skills find <skill-name>` 查詢。
+
+---
+
+## 新手必看：首次使用 Obsidian 基礎設定提醒 (First-Time Obsidian Setup)
+
+> [!IMPORTANT]
+> 如果你是**第一次使用 Obsidian**，在開始執行上述 Skills 與工作流之前，請務必先進入 Obsidian **設定（Settings，快捷鍵 `Cmd/Ctrl + ,`）**完成以下基礎設定，確保筆記連結、日期格式與外掛都能正常運作：
+
+1. **檔案與連結（Files & Links）**
+   - **新筆記的預設建立位置**：建議設為指定資料夾（如 `00inbox` 或 `Notes`），避免根目錄雜亂。
+   - **新連結格式**：建議選擇「儘可能使用最短路徑」，並開啟 **使用 `[[Wikilinks]]`**。
+   - **自動更新內部連結**：務必開啟，移動或重新命名筆記時才不會產生斷鏈。
+   - **附件預設存放位置**：建議指定至 `Attachment` 資料夾（與本倉庫 `Attachment/cards/` 等結構對齊）。
+2. **核心外掛程式（Core Plugins）**
+   - **反向連結（Backlinks）**：務必開啟（建議同時開啟「在文件中顯示反向連結」），隨時檢視概念間的雙向脈絡。
+   - **每日筆記（Daily Notes）**：開啟並設定新檔案位置為 `Daily`、日期格式 `YYYY-MM-DD`、範本檔案指向 `Templates/Daily Note Template`（可直接採用本倉庫提供的範本）。
+   - **模板（Templates）**：開啟並完成以下設定：
+     - **範本資料夾位置**：`Templates`
+     - **日期格式**：`YYYY-MM-DD`（Obsidian 內建模板採用 Moment.js 語法，需使用大寫 `YYYY` 與 `DD`；若填小寫 `yyyy-mm-dd` 會無法正確替換年份與日期）
+     - **時間格式**：`HH:mm`（24 小時制）
+   - **其他建議開啟的核心外掛**：**Bases**（檢視 `.base` 資料庫視圖必開）、**屬性檢視（Properties view）**、**外連連結（Outgoing links）**、**大綱（Outline）**、**白板（Canvas）**、**指令面板（Command palette）**、**快速切換器（Quick switcher）**。
+3. **第三方外掛程式（Community Plugins）**
+   - 首次使用時，請先點選「**關閉安全模式（開啟第三方外掛）**」，再點擊「瀏覽（Browse）」搜尋並安裝上方推薦的社群外掛。
+   - 安裝完成後別忘了**將外掛開關切為啟用**；若安裝了 **Templater**，也請記得在 Templater 外掛設定中將範本資料夾同樣指定為 `Templates`。
+4. **外觀與備份（選用但強烈建議）**
+   - **外觀（Appearance）**：可於「主題 → 管理」安裝 **Minimal** 主題，並搭配 **Minimal Theme Settings** 調整舒適的字體與閱讀寬度。
+   - **版本備份**：建議使用 Obsidian Sync、雲端硬碟同步或 Git 定期備份整個 Vault，讓 AI Agent 協作更有安全感。
+
+---
+
 ## 倉庫結構 (Repository Layout)
 
 ```text
-skills/
-├── obsidian-daily-review/       # 每日收件匣靈感彙整
-├── obsidian-import-card/        # 名片照片辨識與人脈管理
-├── obsidian-review/             # 日／週／月週期閉環復盤
-├── obsidian-wikilink-expander/  # 雙向連結詞條與空白筆記擴充
-└── vault-file-importer/         # 多格式外部檔案轉檔匯入
+├── skills/
+│   ├── obsidian-daily-review/       # 每日收件匣靈感彙整
+│   ├── obsidian-import-card/        # 名片照片辨識與人脈管理
+│   ├── obsidian-review/             # 日／週／月週期閉環復盤
+│   ├── obsidian-wikilink-expander/  # 雙向連結詞條與空白筆記擴充
+│   └── vault-file-importer/         # 多格式外部檔案轉檔匯入
+└── templates/                       # 初學者開箱範本包（可直接複製至 Vault 的 Templates/）
+    ├── Input/                       # 多元學習輸入範本（YouTube、課程、AI、書籍、論文）
+    └── Bases/                       # 11 份開箱即用的 Obsidian Bases 資料庫視圖
 ```
 
 ---

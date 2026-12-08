@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.hasTag("zettelkasten")
+    - '!file.inFolder("Templates")'
+views:
+  - type: table
+    name: Zettelkasten
+    order:
+      - file.name
+      - status
+      - aliases
+      - tags
