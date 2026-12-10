@@ -1,7 +1,7 @@
 ---
 name: obsidian-review
 description: Generate concise, low-entropy daily, weekly, and monthly reflection reviews in an Obsidian vault by combining recent note diffs, optional personal context notes, and optional Google Calendar and Tasks data. Applies Gain-Before-Gap, single-issue deep AAR, 3-day stale task triage, sincere communication drafts, and human-in-the-loop reflection prompts, and automatically chains obsidian-daily-review in daily mode. 依據時間區間（日、週、月）結合 Obsidian Vault 變更筆記、選用的個人脈絡檔與 Google 行事曆／待辦清單，以「清晰減熵、收穫心態、一事深盤、3日斷捨離、以誠破冰、人機留白」原則生成精煉的深度復盤日誌。當使用者輸入「復盤」「復盤今日」「復盤本週」「復盤本月」「obsidian review」時啟用。
-version: 3.1.0
+version: 3.2.0
 ---
 
 # Obsidian Review Skill（週期閉環復盤專家）
@@ -19,7 +19,8 @@ version: 3.1.0
 - **Google 整合（選用）**：透過 `scripts/fetch_google_data.py` 讀取使用者的 Google Calendar 與 Google Tasks（詳見「第 6 節：Google OAuth 選用設定」；若未設定則自動略過，不影響復盤）。
 - **前置相依 Skill**：`obsidian-daily-review`（可選；若已安裝，Daily 模式會自動先處理未彙整的 `00inbox/` 筆記）。
 - **個人脈絡與羅盤錨點（選用，若 Vault 內存在則自動讀取）**：
-  - 個人簡介／風格／專名詞表（例如 `AboutMe/` 或環境變數 `OBSIDIAN_REVIEW_CONTEXT_FILES` 指定的檔案）
+  - 個人簡介／風格／專名詞表（例如 `02領域/AboutMe/Context/` 或環境變數 `OBSIDIAN_REVIEW_CONTEXT_FILES` 指定的檔案）
+  - 個人決策原則與寫作風格憲法（例如 `02領域/AboutMe/Judgment/我的決策原則.md`、`我的寫作風格憲法.md`；與 `write-in-my-voice` 共用同一套活文件）
   - 個人目標函數／年度或當月焦點筆記（若有）
   - Vault 屬性與標籤標準指南（例如 `*屬性*指南*.md`、`*Style Guide*.md`）
 - **週期模式映射表**：
@@ -120,6 +121,14 @@ version: 3.1.0
    - **Daily (日)**：1,200～1,800 字；收穫 3 小事、目標對齊快篩、一事深盤、3 日斷捨離、真誠破冰草稿、2 分鐘留白。
    - **Weekly (週)**：聚焦本週目標與進度、時間／精力流向、高頻模式與系統瓶頸、下週三大焦點。
    - **Monthly (月)**：聚焦長期習慣曲線、核心認知與 SOP 升級、知識庫結構檢視、下月唯一核心主軸（The One Thing）。
+
+10. **白話語氣與去顧問腔規範（對齊個人寫作風格憲法「對內日誌模式」）**:
+   - **語氣定位**：像「清醒誠實的老朋友／另一個自己」對話，而不是外聘管理顧問在寫檢核報告。句式乾淨簡短，先講重點，避免過度渲染或文謅謅的修辭。
+   - **嚴禁顧問黑話與 AI 排比**：遵守去 AI 味禁語清單，禁用「賦能、抓手、定錨、降維、斷鏈、無效系統雜訊、隱性掛念、閉關蓄力」這類生硬黑話，並避免連發「不僅……更…… / 不是……而是……」AI 排比。
+   - **兩大互動區直接套用本人真誠語氣**：
+     - `💬 真誠破冰草稿`：嚴格遵守講誠、白話、脈絡隱性化、無客套話術，讓使用者直接複製即可送出。
+     - `✍️ AI 今日照鏡提問`：用直白、有煙火氣的一句真心話發問，不說教、不裝深沉。
+   - **對內實名留痕**：復盤為對內個人知識資產，完整保留實名、單位名稱、雙向連結 `[[...]]` 與既有欄位骨架，不做去識別化。
 
 # Output Constraints
 - 僅輸出最終完整的 Markdown 內容，禁止包含任何自然語言前綴或後綴。

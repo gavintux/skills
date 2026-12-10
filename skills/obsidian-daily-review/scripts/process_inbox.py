@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Obsidian 每日靈感彙整腳本 (對齊 obsidian-daily-review/SKILL.md v1.5.0)
+Obsidian 每日靈感彙整腳本 (對齊 obsidian-daily-review/SKILL.md v1.6.0)
 - 掃描收件匣（預設 00inbox/）根目錄（不含 _archive/）符合 target_date 的 .md 筆記
 - 產出或增量追加至輸出目錄（預設 01專案/DailySummaries/{target_date}_Daily_Synthesis.md）
 - 驗證產出非空後，安全封存至 <inbox>/_archive/{YYYY-MM}/（重名自動附加 _HHmm，預設絕不丟入 .trash）
@@ -105,14 +105,14 @@ def build_summary_table(notes):
     return "\n".join(rows)
 
 
-def generate_insights_block(notes, provider="rule", profile_path=None):
+def generate_insights_block(notes, provider="rule", profile_path=None, style_guide_path=None):
     """產生深度洞察、SOP 候選與 1~3 項高槓桿行動。"""
     if provider == "rule":
         titles = "、".join([f"[[{n['stem']}]]" for n in notes[:5]])
         return (
             f"- **核心主題提煉**：本次共收錄 {len(notes)} 則碎片紀錄（{titles}），建議於晚間復盤聚焦最觸動的 1 件事做深盤。\n"
-            f"- **關聯網絡延伸**：請於 Obsidian 檢視並串聯至對應專案、領域筆記或既有概念卡片。\n"
-            f"- **SOP／原則沉澱候選**：無（如需 AI 語意蒸餾與專名校準，請透過 Agent 執行 `彙整今日` 或指定 `--provider openai/ollama`）。\n",
+            f"- **關聯網絡延伸**：請於 Obsidian 檢視並串聯至對應專案、領域筆記或既有 `/wiki/` 概念卡片。\n"
+            f"- **SOP／原則沉澱候選**：無（如需 AI 語意整理與專名校準，請透過 Agent 執行 `彙整今日` 或指定 `--provider openai/ollama`）。\n",
             "- [ ] **[優先級 - 高]** 檢視上述摘要，挑出 1 則最具槓桿的觀察於晚間 `復盤今日` 中深盤並決定下一步。\n",
         )
 
@@ -121,12 +121,20 @@ def generate_insights_block(notes, provider="rule", profile_path=None):
         with open(profile_path, "r", encoding="utf-8") as pf:
             profile_hint = pf.read()[:1500]
 
+    style_hint = ""
+    if style_guide_path and os.path.exists(style_guide_path):
+        with open(style_guide_path, "r", encoding="utf-8") as sf:
+            style_hint = sf.read()[:2500]
+
     ideas_text = "\n\n".join([
         f"### {n['stem']} ({n['date']})\n{n['content']}" for n in notes
     ])
-    prompt = f"""你是 Obsidian 每日靈感彙整專家。
+    prompt = f"""你是 Obsidian 每日靈感彙整專家（v1.6.0）。
 請參考以下背景詞彙（若有）校準語音同音字（不確定請標註 [待核對]）：
 {profile_hint}
+
+請遵守以下個人寫作風格基準（若有；套用「對內個人日誌模式」：完整實名留痕、每條主題限 2~4 句白話短段、先講重點、禁用「賦能／抓手／閉環／蒸餾／定錨」等顧問黑話與連續排比）：
+{style_hint}
 
 以下是今日碎片筆記：
 ---
@@ -135,7 +143,7 @@ def generate_insights_block(notes, provider="rule", profile_path=None):
 
 請嚴格輸出以下兩個區塊（繁體中文、精簡白話，不加多餘開場白）：
 ### INSIGHTS
-- **核心主題提煉**：...
+- **核心主題提煉**：...（每條 2~4 句白話短段）
 - **關聯網絡延伸**：...（使用 [[雙向連結]]）
 - **SOP／原則沉澱候選**：...（若無填「無」）
 
@@ -311,7 +319,7 @@ def archive_notes(notes, target_date, archive_root, trash_dir, delete_mode=False
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Obsidian 每日靈感彙整腳本 (v1.5.0)")
+    parser = argparse.ArgumentParser(description="Obsidian 每日靈感彙整腳本 (v1.6.0)")
     parser.add_argument(
         "--vault",
         default=os.getenv("OBSIDIAN_VAULT", os.getcwd()),
@@ -324,6 +332,11 @@ def main():
         help="彙整輸出相對路徑（預設 01專案/DailySummaries）",
     )
     parser.add_argument("--profile", default=None, help="選用：個人背景或專名詞表檔案路徑（供 LLM 校準專名）")
+    parser.add_argument(
+        "--style-guide",
+        default=None,
+        help="選用：個人寫作風格憲法路徑（未指定時自動偵測 Vault 內 02領域/AboutMe/Judgment/我的寫作風格憲法.md）",
+    )
     parser.add_argument("--date", default=datetime.now().strftime("%Y-%m-%d"), help="目標日期 YYYY-MM-DD（預設今日）")
     parser.add_argument("--all", action="store_true", help="彙整收件匣根目錄內所有 .md 筆記")
     parser.add_argument("--provider", default=LLM_PROVIDER, choices=["rule", "openai", "ollama"], help="分析模式（預設 rule）")
@@ -355,8 +368,16 @@ def main():
         print(f"   完成後預計移至：{'Vault/.trash' if args.delete else f'{args.inbox}/_archive/{args.date[:7]}/'}")
         return
 
+    default_style = os.path.join(vault_path, "02領域", "AboutMe", "Judgment", "我的寫作風格憲法.md")
+    style_guide_path = args.style_guide or (default_style if os.path.exists(default_style) else None)
+
     table_md = build_summary_table(notes)
-    insights_md, actions_md = generate_insights_block(notes, provider=args.provider, profile_path=args.profile)
+    insights_md, actions_md = generate_insights_block(
+        notes,
+        provider=args.provider,
+        profile_path=args.profile,
+        style_guide_path=style_guide_path,
+    )
     output_path, batch_num = write_or_append_synthesis(output_dir, notes, args.date, table_md, insights_md, actions_md)
 
     if not os.path.exists(output_path) or os.path.getsize(output_path) == 0:

@@ -1,33 +1,72 @@
 # Obsidian Agent Skills (`gavintux/skills`)
 
-> A curated collection of **Agent Skills** for **Obsidian** workflows — multi-format file importing, business card CRM, wikilink expansion, daily inbox synthesis, and low-entropy periodic reviews.
+> A curated collection of **6 Agent Skills** and **starter templates/Bases** for **Obsidian** workflows — multi-format file importing, business card CRM, wikilink expansion, daily inbox synthesis, low-entropy periodic reviews, and authentic personal-voice writing with self-gap auditing.
 >
-> 一套專為 **Obsidian** 知識庫打造的 AI Agent Skills 集合，涵蓋外部文件轉檔匯入、名片拍照建檔、雙向連結詞條擴充、每日收件匣彙整與日／週／月深度復盤，遵循 [Agent Skills](https://agentskills.io/) 開放標準，相容 Claude Code、Gemini CLI、Cursor、Antigravity 等 AI 工具。
+> 一套專為 **Obsidian** 知識庫打造的 AI Agent Skills 與開箱範本集合，涵蓋外部文件轉檔匯入、名片拍照建檔、雙向連結詞條擴充、每日收件匣靈感彙整、日／週／月深度復盤，以及「個人風格寫作與定稿回寫演化」，遵循 [Agent Skills](https://agentskills.io/) 開放標準，相容 Antigravity、Claude Code、Gemini CLI、Cursor 等 AI 工具。
+
+**快速導覽**：[新手 5 步驟無痛安裝](#新手-5-步驟無痛安裝與設定-getting-started) · [既有使用者更新指南](#既有使用者升級與版本更新指南-upgrading) · [收錄 6 個 Skills 一覽](#收錄-6-個-skills-一覽-included-skills) · [各 Skill 快速使用指南](#各-skill-快速使用指南-quick-start) · [建議 Vault 結構](#客製化與建議-vault-結構-customization) · [開箱範本包](#初學者開箱範本包-starter-templates--bases) · [推薦外掛與延伸 Skills](#推薦搭配的-obsidian-外掛程式-recommended-obsidian-plugins)
 
 ---
 
-## 安裝前準備工作 (Getting Started)
+## 新手 5 步驟無痛安裝與設定 (Getting Started)
 
-在安裝這 5 個 Skills 之前，建議先完成以下三項初始化步驟，讓你的 Obsidian Vault 具備完整的第二大腦目錄結構與 `find-skills` 下載能力。
+如果你是第一次使用 **Obsidian + AI Agent**，照著以下 **5 個步驟由上而下**完成，大約 10–15 分鐘即可建立可運作的第二大腦工作流。
 
-### 1. 安裝基礎軟體
-- 安裝 **Antigravity**（並以你的 Obsidian Vault 資料夾作為工作區開啟）
-- 安裝 **[Obsidian](https://obsidian.md/)**（使用 `Cards.base` 建議開啟 Obsidian Bases 功能）
-- 確認系統已安裝 **Python 3.9+** 與 **Node.js 18+**（供轉檔腳本與 `npx skills` 使用）
+### 步驟 1：安裝基礎軟體並建立 Obsidian Vault
+1. **安裝 [Obsidian](https://obsidian.md/)**，開啟後建立一個新的知識庫資料夾（Vault，例如 `~/Obsidian/MyVault`）。
+2. **安裝 AI 工具**：安裝 **Antigravity**（或 Claude Code、Gemini CLI、Cursor 等支援 Agent Skills 的工具），並**以你的 Obsidian Vault 資料夾作為工作區開啟**。
+3. **確認本機環境**：開啟終端機輸入以下指令，確認已安裝 **Python 3.9+** 與 **Node.js 18+**（供轉檔腳本與 `npx skills` CLI 使用）：
+   ```bash
+   python3 --version   # 需 >= 3.9
+   node --version      # 需 >= 18.0
+   ```
 
-### 2. 初始化 LLM-Wiki 第二大腦架構
-在 Antigravity 中開啟你的 Obsidian Vault 後，將以下 Prompt 貼給 Agent 執行，建立標準目錄架構、`agent.md` 權限規範與 `wiki/` 知識庫骨架：
+---
+
+### 步驟 2：首次使用 Obsidian 必做基礎設定
+
+> [!IMPORTANT]
+> 建議在開始建立筆記與執行 Skills 之前，先進入 Obsidian **設定（Settings，快捷鍵 `Cmd/Ctrl + ,`）** 完成以下一次性的基礎設定，避免日後出現連結斷裂或日期格式錯誤：
+
+1. **檔案與連結（Files & Links）**
+   - **新筆記的預設建立位置**：設為指定資料夾（如 `00inbox` 或 `Notes`），避免根目錄雜亂。
+   - **新連結格式**：選擇「儘可能使用最短路徑」，並開啟 **使用 `[[Wikilinks]]`**。
+   - **自動更新內部連結**：務必開啟，移動或重新命名筆記時才不會產生斷鏈。
+   - **附件預設存放位置**：設為指定資料夾 `Attachment`（與本倉庫 `Attachment/cards/` 等結構對齊）。
+2. **核心外掛程式（Core Plugins）**
+   - **反向連結（Backlinks）**：務必開啟（建議同時開啟「在文件中顯示反向連結」），隨時檢視概念間的雙向脈絡。
+   - **每日筆記（Daily Notes）**：開啟並設定新檔案位置為 `Daily`、日期格式 `YYYY-MM-DD`、範本檔案指向 `Templates/Daily Note Template`（步驟 5 會提供開箱範本）。
+   - **模板（Templates）**：開啟並完成以下設定：
+     - **範本資料夾位置**：`Templates`
+     - **日期格式**：`YYYY-MM-DD`（Obsidian 內建模板採用 Moment.js 語法，需使用大寫 `YYYY` 與 `DD`；若填小寫 `yyyy-mm-dd` 會無法正確替換年份與日期）
+     - **時間格式**：`HH:mm`（24 小時制）
+   - **其他建議開啟的核心外掛**：**Bases**（檢視 `.base` 資料庫視圖必開）、**屬性檢視（Properties view）**、**外連連結（Outgoing links）**、**大綱（Outline）**、**白板（Canvas）**、**指令面板（Command palette）**、**快速切換器（Quick switcher）**。
+3. **第三方外掛程式（Community Plugins）**
+   - 首次使用時，先點選「**關閉安全模式（開啟第三方外掛）**」，再點擊「瀏覽（Browse）」搜尋並安裝下方「[推薦搭配的 Obsidian 外掛程式](#推薦搭配的-obsidian-外掛程式-recommended-obsidian-plugins)」。
+   - 安裝完成後別忘了**將外掛開關切為啟用**；若安裝了 **Templater**，請在 Templater 設定中同樣將範本資料夾指定為 `Templates`。
+4. **外觀與備份（選用但強烈建議）**
+   - **外觀（Appearance）**：可於「主題 → 管理」安裝 **Minimal** 主題，並搭配 **Minimal Theme Settings** 調整舒適的字體與閱讀寬度。
+   - **版本備份**：建議使用 Obsidian Sync、雲端硬碟同步或 Git 定期備份整個 Vault，讓 AI Agent 協作更有安全感。
+
+---
+
+### 步驟 3：初始化 Vault 目錄與 LLM-Wiki 第二大腦架構
+
+在 Antigravity（或你使用的 AI 工具）開啟你的 Obsidian Vault 後，將以下 Prompt 完整貼給 Agent 執行，一鍵建立 PARA + `AboutMe` + `wiki/` 標準目錄與 `agent.md` 權限規範：
 
 ```text
-實作完全符合 Karpathy LLM-Wiki (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 理念的第二大腦系統，並完全適配我既有的 Obsidian Vault 目錄架構。
+實作符合 Karpathy LLM-Wiki (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 理念的第二大腦系統，並適配標準 PARA 的 Obsidian Vault 目錄架構。
 
 請依照以下具體步驟逐步引導我完成初始化：
 
 【步驟 1：建立完整 Vault 目錄結構】
-請檢查並使用 Shell 命令（如 mkdir -p）或檔案工具，在專案目錄下建立以下標準目錄架構（若目錄已存在則保留，僅補齊缺失部分）：
+請檢查並使用 Shell 命令（如 mkdir -p）或檔案工具，在目前 Vault 根目錄下建立以下標準目錄架構（若目錄已存在則保留，僅補齊缺失部分）：
 - 00inbox/
+- 00inbox/cards/
 - 01專案/DailySummaries/
-- 02領域/
+- 02領域/AboutMe/Context/
+- 02領域/AboutMe/Judgment/
+- 02領域/人脈名片/
 - 03資料/raw/
 - 03資料/Clippings/
 - 04檔案/
@@ -36,7 +75,7 @@
 - Daily/
 - Notes/
 - Templates/
-- Attachment/
+- Attachment/cards/
 
 【步驟 2：建立核心規格檔 agent.md】
 在 Vault 根目錄建立包含完整運作規則的 agent.md，明確規範以下核心原則：
@@ -53,7 +92,7 @@
 
 【步驟 3：初始化 wiki/ 基礎檔案】
 在 wiki/ 目錄下建立初始骨架：
-1. wiki/index.md：作為全域知識地圖（MOC），建立主題分類架構（如教育領導、系統思考、資訊科技、生態觀察、個人修持等，可依個人領域調整），並保留動態條目索引區。
+1. wiki/index.md：作為全域知識地圖（MOC），建立主題分類架構（如專業領域、系統思考、資訊科技、閱讀筆記、生活觀察等，可依個人興趣調整），並保留動態條目索引區。
 2. wiki/log.md：建立變更日誌格式（包含日期、操作類型、來源檔案路徑、新增/更新之 Wiki 條目摘要）。
 
 【步驟 4：資料注入（Ingest）實戰示範】
@@ -66,61 +105,79 @@
 請確認以上架構，並從「步驟 1：建立完整 Vault 目錄結構」開始執行指令並提供逐步輸出。從現在起，每一次互動皆受此 agent.md 規範約束。
 ```
 
-### 3. 安裝 `find-skills`
-在 Antigravity 的 Agent 對話框中輸入：
-
-```text
-到 skills.sh 網站幫我下載 find-skills (到目前資料夾)
-```
-
-> 亦可於終端機直接安裝：`npx skills add vercel-labs/skills@find-skills`
-
 ---
 
-## 安裝這 5 個 Skills (Installation)
+### 步驟 4：安裝本倉庫的 6 個 Skills
 
-完成上方準備工作後，可使用以下任一方式安裝本倉庫的 Skills：
+你可以選擇**方式 A（對 AI 說話安裝，最適合新手）**或**方式 B（終端機一鍵指令）**：
 
-### 方式 A：在 Antigravity Agent 中透過 `find-skills` 安裝
-直接對 Agent 輸入：
+#### 方式 A：在 Antigravity Agent 中透過 `find-skills` 安裝（推薦新手）
+1. 先安裝搜尋與下載幫手 `find-skills`，在 Agent 對話框中輸入：
+   ```text
+   到 skills.sh 網站幫我下載 find-skills (到目前資料夾)
+   ```
+   > 亦可於終端機直接安裝：`npx skills add vercel-labs/skills@find-skills`
+2. 接著在對話框中輸入：
+   ```text
+   幫我從 gavintux/skills 安裝全部 6 個 Obsidian skills 到目前資料夾
+   ```
 
-```text
-幫我從 gavintux/skills 安裝這 5 個 Obsidian skills 到目前資料夾
-```
-
-### 方式 B：透過終端機 [Skills CLI (`npx skills`)](https://skills.sh/) 一鍵安裝
-
+#### 方式 B：透過終端機 [Skills CLI (`npx skills`)](https://skills.sh/) 一鍵安裝
+在你的 Vault 資料夾內開啟終端機執行：
 ```bash
-# 列出本倉庫所有可用 Skills
+# 1. 列出本倉庫所有可用 Skills
 npx skills add gavintux/skills --list
 
-# 互動式安裝本倉庫 Skills
+# 2. 互動式安裝本倉庫 Skills（可一次全選安裝到目前專案）
 npx skills add gavintux/skills
 
-# 全域安裝單一 Skill（範例）
+# 3. 或全域安裝單一 Skill（範例）
 npx skills add gavintux/skills --skill vault-file-importer -g
 npx skills add gavintux/skills --skill obsidian-import-card -g
 npx skills add gavintux/skills --skill obsidian-wikilink-expander -g
 npx skills add gavintux/skills --skill obsidian-daily-review -g
 npx skills add gavintux/skills --skill obsidian-review -g
+npx skills add gavintux/skills --skill write-in-my-voice -g
 ```
 
-> 亦可透過 `npx skills find` 搜尋：
-> ```bash
-> npx skills find obsidian --owner gavintux
-> ```
+> 亦可透過 `npx skills find` 搜尋：`npx skills find obsidian --owner gavintux`
 
 ---
 
-## 收錄 Skills 一覽 (Included Skills)
+### 步驟 5：建立個人寫作基準、套用開箱範本並驗證
+
+1. **一鍵建立 `AboutMe` 個人基準檔（推薦，免手動複製）**：
+   安裝完成後，直接在 Agent 對話框中輸入：
+   ```text
+   幫我初始化個人寫作基準
+   ```
+   `write-in-my-voice` 會自動檢查並建立 `02領域/AboutMe/Context/` 與 `02領域/AboutMe/Judgment/`，從隨附範本生成以下 4 份活文件（已存在則保留不覆蓋），並透過 3 個簡短提問協助你填入個人基準：
+   - `02領域/AboutMe/Judgment/我的寫作風格憲法.md`（必備，三技能共用語氣基準）
+   - `02領域/AboutMe/Judgment/我的決策原則.md`（目標函數、溝通界線與去識別化紅線）
+   - `02領域/AboutMe/Context/我的簡歷.md`（背景摘要與語音轉寫常用專名詞表）
+   - `02領域/AboutMe/Context/我的個性.md`（性格優勢與 AI 互動偏好）
+   > 亦可手動從 [`skills/write-in-my-voice/assets/`](./skills/write-in-my-voice/assets/) 複製上述 4 份範本；若暫時略過也不會報錯，所有 Skill 皆內建「講誠、白話、去 AI 味」預設規範。
+2. **複製初學者開箱範本包（推薦）**：
+   將本倉庫 [`templates/`](./templates/) 內的所有檔案（包含 `Input/` 與 `Bases/`）複製到你 Vault 的 `Templates/` 資料夾。
+3. **驗證安裝成功（挑一句試試看）**：
+   - 在 `00inbox/` 隨手寫一篇今天的小筆記，對 Agent 說：`彙整今日`
+   - 丟幾句今天發生的事給 Agent，說：`幫我用我的風格寫一篇社群短文`
+   - 晚間對 Agent 說：`復盤今日`
+
+---
+
+## 收錄 6 個 Skills 一覽 (Included Skills)
 
 | Skill | 功能簡介 | 主要特色 | 適用情境 |
 | :--- | :--- | :--- | :--- |
 | **[`vault-file-importer`](./skills/vault-file-importer/SKILL.md)** | 外部文件／資料夾轉檔匯入 Obsidian | 支援 PDF、DOC/DOCX、ODT、RTF、XLS/XLSX/ODS/CSV、PPT/PPTX/ODP、HTML；**動態偵測目標 Vault 屬性與範本**，忠實轉檔不改寫原文 | 匯入會議紀錄、研習講義、公文、簡報與批次資料夾 |
 | **[`obsidian-import-card`](./skills/obsidian-import-card/SKILL.md)** | 名片照片辨識與人脈管理 | 多模態辨識單張／雙面／批次名片照（支援 iPhone HEIC）；自動偵測重複聯絡人並轉為「再次見面」紀錄；附 Obsidian Bases (`Cards.base`) | 手機拍名片同步收件匣、電腦批次建檔、人脈互動追蹤 |
 | **[`obsidian-wikilink-expander`](./skills/obsidian-wikilink-expander/SKILL.md)** | 雙向連結詞條與空白筆記自動擴充 | 掃描筆記中未建立的 `[[Wikilinks]]` 或空白檔，全庫防重檢查後依類別（書名、作者、人物、景點、地點、狀態、概念等）套用範本建檔 | 快速補齊原子筆記與未建檔的雙向連結概念卡 |
-| **[`obsidian-daily-review`](./skills/obsidian-daily-review/SKILL.md)** | 每日收件匣靈感與語音隨記彙整 | 掃描 `00inbox/` 當日或指定日期筆記，分類提煉、標註 SOP 候選與 1–3 項高槓桿行動，支援同日增量追加與安全封存 | 每日清空 Inbox、整理語音轉文字碎片靈感 |
-| **[`obsidian-review`](./skills/obsidian-review/SKILL.md)** | 日／週／月週期閉環復盤 | 整合 Obsidian Vault 變更筆記與選用的 Google Calendar / Tasks，依收穫心態、一事深盤、3 日滯留待辦斷捨離原則生成精煉復盤 | 每日晚間復盤、每週／每月回顧與行動校準 |
+| **[`obsidian-daily-review`](./skills/obsidian-daily-review/SKILL.md)** | 每日收件匣靈感與語音隨記彙整（v1.6） | 掃描 `00inbox/` 當日或指定日期筆記，自動對齊風格憲法產出白話短段彙整、標註 SOP 候選與 1–3 項行動，支援同日增量追加、安全封存並附去敏 Apple 捷徑 | 每日清空 Inbox、整理語音轉文字碎片靈感 |
+| **[`obsidian-review`](./skills/obsidian-review/SKILL.md)** | 日／週／月週期閉環復盤（v3.2） | 整合 Vault 變更筆記、風格憲法與選用 Google Calendar / Tasks，以去顧問腔白話語氣、收穫心態、一事深盤、3 日滯留待辦斷捨離生成精煉復盤 | 每日晚間復盤、每週／每月回顧與行動校準 |
+| **[`write-in-my-voice`](./skills/write-in-my-voice/SKILL.md)** | 個人風格寫作、差距審計與演化（v1.1） | 內建一鍵初始化 `AboutMe` 4 份個人基準檔，經「初稿 → 6 項自我差距審計 → 改寫二稿」產出去 AI 味文章；支援社群短文（自動風險去識別化）、實名日誌寫入、長文與定稿回寫演化 | 寫社群貼文、潤飾文章、記錄實名日誌、持續養成專屬文風 |
+
+> **三技能連動亮點**：只要在 Vault 維護一份 `02領域/AboutMe/Judgment/我的寫作風格憲法.md`，**`write-in-my-voice`**、**`obsidian-daily-review`** 與 **`obsidian-review`** 都會自動讀取同一份活文件作為語氣基準，實現「全庫去 AI 味、越用越像你」。
 
 ---
 
@@ -159,9 +216,9 @@ npx skills add gavintux/skills --skill obsidian-review -g
   - `expand wikilinks in Note.md`
 - **內建範本與 Bases**：位於 [`skills/obsidian-wikilink-expander/templates/`](./skills/obsidian-wikilink-expander/templates/)，包含 Book、Author、People、Trip、Attraction、Place、States、Nouns 等 8 種範本，以及 `Bases/Books.base` 與 `Bases/Meetings.base`（若 Vault 的 `Templates/` 已有同名範本則優先使用）。
 
-### 4. `obsidian-daily-review` — 每日收件匣靈感彙整
+### 4. `obsidian-daily-review` — 每日收件匣靈感彙整（v1.6）
 
-掃描 Vault 收件匣（預設 `00inbox/`）中符合指定日期的 Markdown 筆記，產出結構化彙整並將原始筆記安全封存至 `_archive/YYYY-MM/`，支援同日多次增量追加。
+掃描 Vault 收件匣（預設 `00inbox/`）中符合指定日期的 Markdown 筆記，自動對齊《我的寫作風格憲法》產出 2–4 句白話短段彙整（禁用顧問／AI 黑話），並將原始筆記安全封存至 `_archive/YYYY-MM/`，支援同日多次增量追加。
 
 - **觸發指令範例**：
   - `彙整今日` / `整理今日靈感` / `daily review`
@@ -172,9 +229,9 @@ npx skills add gavintux/skills --skill obsidian-review -g
   python3 skills/obsidian-daily-review/scripts/process_inbox.py --vault "/path/to/your/vault" --date 2026-12-01 --dry-run
   ```
 
-### 5. `obsidian-review` — 日／週／月週期閉環復盤
+### 5. `obsidian-review` — 日／週／月週期閉環復盤（v3.2）
 
-結合 Vault 近期異動筆記、前 3 期復盤紀錄與選用的 Google Calendar / Tasks，產出 3 分鐘可讀完的結構化復盤日誌；執行日復盤時會自動先串接 `obsidian-daily-review` 處理未彙整的收件匣筆記。
+結合 Vault 近期異動筆記、前 3 期復盤紀錄、個人寫作風格憲法與選用的 Google Calendar / Tasks，以「清醒誠實老朋友」的去顧問腔白話語氣產出 3 分鐘可讀完的結構化復盤日誌；執行日復盤時會自動先串接 `obsidian-daily-review` 處理未彙整的收件匣筆記。
 
 - **觸發指令範例**：
   - 日誌：`復盤` / `復盤今日` / `復盤 2026-12-01`
@@ -190,6 +247,22 @@ npx skills add gavintux/skills --skill obsidian-review -g
   ```
   > 切勿將個人 `credentials.json` 或 `token.json` 提交至公開倉庫。
 
+### 6. `write-in-my-voice` — 個人風格寫作、差距審計與演化（v1.1）
+
+以你 Vault 內的 `02領域/AboutMe/Judgment/我的寫作風格憲法.md` 為單一真理來源（Single Source of Truth），透過「草擬初稿 → 6 項自我差距審計 → 徹底改寫二稿」產出去 AI 味、自然流暢的文章，並支援首次一鍵自動建置與四種模式自動切換：
+
+- **首次初始化**：對 Agent 說 `幫我初始化個人寫作基準`（或 `建立 AboutMe 基準檔`），即會自動建立 `02領域/AboutMe/Context/` 與 `Judgment/` 目錄與 4 份個人基準檔並引導填寫。
+- **四種工作模式與觸發指令範例**：
+  - **模式 A｜對外社群短文（預設，250–500 字）**：`幫我寫社群短文：[貼上幾句真實想法]`（若涉進行中爭議或敏感內部事務，自動提醒風險並去識別化）
+  - **模式 B｜對內個人日誌（實名留痕，150–300 字）**：`幫我把這件事整理並寫入今天日誌`（保留實名與完整脈絡，自動歸類寫入 `Daily/YYYY-MM-DD.md` 對應區塊）
+  - **模式 C｜長文、公開信或專欄（800 字以上）**：`幫我用我的風格寫一篇 1000 字專欄：[主題與素材]`
+  - **模式 D｜定稿差距回寫（風格演化飛輪）**：發文前若你親手改過稿子，把定稿貼回來並說 `這是定稿，幫我回寫風格憲法` — Agent 會逐字比對差異、提煉 1–2 條新規則並自動升級你的《我的寫作風格憲法》版本！
+- **內建 4 份起始範本（[`skills/write-in-my-voice/assets/`](./skills/write-in-my-voice/assets/)）**：
+  - [`我的寫作風格憲法-範本.md`](./skills/write-in-my-voice/assets/%E6%88%91%E7%9A%84%E5%AF%AB%E4%BD%9C%E9%A2%A8%E6%A0%BC%E6%86%B2%E6%B3%95-%E7%AF%84%E6%9C%AC.md)
+  - [`我的決策原則-範本.md`](./skills/write-in-my-voice/assets/%E6%88%91%E7%9A%84%E6%B1%BA%E7%AD%96%E5%8E%9F%E5%89%87-%E7%AF%84%E6%9C%AC.md)
+  - [`我的簡歷-範本.md`](./skills/write-in-my-voice/assets/%E6%88%91%E7%9A%84%E7%B0%A1%E6%AD%B7-%E7%AF%84%E6%9C%AC.md)
+  - [`我的個性-範本.md`](./skills/write-in-my-voice/assets/%E6%88%91%E7%9A%84%E5%80%8B%E6%80%A7-%E7%AF%84%E6%9C%AC.md)
+
 ---
 
 ## 客製化與建議 Vault 結構 (Customization)
@@ -198,27 +271,30 @@ npx skills add gavintux/skills --skill obsidian-review -g
 
 ```text
 YourVault/
-├── agent.md                  # LLM-Wiki 運作規則與目錄權限規格
-├── 00inbox/                  # 收件匣（obsidian-daily-review / obsidian-import-card 使用）
-│   ├── cards/                # 手機名片拍照收件匣
-│   └── _archive/             # 自動封存區
+├── agent.md                          # LLM-Wiki 運作規則與目錄權限規格
+├── 00inbox/                          # 收件匣（obsidian-daily-review / obsidian-import-card 使用）
+│   ├── cards/                        # 手機名片拍照收件匣
+│   └── _archive/                     # 自動封存區
 ├── 01專案/
-│   └── DailySummaries/       # obsidian-daily-review 輸出位置
+│   └── DailySummaries/               # obsidian-daily-review 輸出位置
 ├── 02領域/
-│   └── 人脈名片/              # obsidian-import-card 輸出位置
+│   ├── AboutMe/                      # 選用：個人脈絡與風格基準（三技能共用）
+│   │   ├── Context/                  # 個人簡介、專名詞表（我的簡歷.md、我的個性.md）
+│   │   └── Judgment/                 # 我的寫作風格憲法.md、我的決策原則.md
+│   └── 人脈名片/                      # obsidian-import-card 輸出位置
 ├── 03資料/
-│   ├── raw/                  # 原始素材（LLM-Wiki 唯讀輸入區）
-│   └── Clippings/            # 網頁剪藏（LLM-Wiki 唯讀輸入區）
-├── 04檔案/                   # 封存專案與歷史資料
+│   ├── raw/                          # 原始素材（LLM-Wiki 唯讀輸入區）
+│   └── Clippings/                    # 網頁剪藏（LLM-Wiki 唯讀輸入區）
+├── 04檔案/                           # 封存專案與歷史資料
 ├── wiki/
-│   ├── index.md              # LLM-Wiki 全域知識地圖（MOC）
-│   ├── log.md                # LLM-Wiki 變更日誌
-│   ├── 概念/                  # 概念條目
-│   └── 綜合/                  # 跨主題綜合條目
-├── Daily/                    # 每日筆記
-├── Notes/                    # 原子筆記與復盤日誌輸出位置
-├── Templates/                # 自訂筆記範本與 Bases 視圖
-└── Attachment/cards/         # 名片圖片歸檔位置
+│   ├── index.md                      # LLM-Wiki 全域知識地圖（MOC）
+│   ├── log.md                        # LLM-Wiki 變更日誌
+│   ├── 概念/                          # 概念條目
+│   └── 綜合/                          # 跨主題綜合條目
+├── Daily/                            # 每日筆記（write-in-my-voice 模式 B 寫入目標）
+├── Notes/                            # 原子筆記與復盤日誌輸出位置
+├── Templates/                        # 自訂筆記範本與 Bases 視圖
+└── Attachment/cards/                 # 名片圖片歸檔位置
 ```
 
 ---
@@ -305,7 +381,7 @@ YourVault/
 
 ## 推薦搭配的其他 Skills (Recommended Companion Skills)
 
-除了本倉庫收錄的 5 個 Skills 外，推薦一併安裝以下生態系 Skills，補齊 CLI 操作、網頁擷取、Bases 視圖、視覺化圖表與白板創作能力：
+除了本倉庫收錄的 6 個 Skills 外，推薦一併安裝以下生態系 Skills，補齊 CLI 操作、網頁擷取、Bases 視圖、視覺化圖表與白板創作能力：
 
 | # | Skill 名稱 | 功能與搭配情境 |
 | :---: | :--- | :--- |
@@ -326,30 +402,58 @@ YourVault/
 
 ---
 
-## 新手必看：首次使用 Obsidian 基礎設定提醒 (First-Time Obsidian Setup)
+## 既有使用者升級與版本更新指南 (Upgrading)
 
-> [!IMPORTANT]
-> 如果你是**第一次使用 Obsidian**，在開始執行上述 Skills 與工作流之前，請務必先進入 Obsidian **設定（Settings，快捷鍵 `Cmd/Ctrl + ,`）**完成以下基礎設定，確保筆記連結、日期格式與外掛都能正常運作：
+如果你之前已經安裝過本專案，當倉庫有**既有 Skill 更新**或**新增 Skill**（例如本次新增 `write-in-my-voice`，並升級 `obsidian-daily-review` v1.6、`obsidian-review` v3.2）時，請依以下 4 步驟安全更新，**確保你的筆記、範本與 OAuth 憑證完整保留**：
 
-1. **檔案與連結（Files & Links）**
-   - **新筆記的預設建立位置**：建議設為指定資料夾（如 `00inbox` 或 `Notes`），避免根目錄雜亂。
-   - **新連結格式**：建議選擇「儘可能使用最短路徑」，並開啟 **使用 `[[Wikilinks]]`**。
-   - **自動更新內部連結**：務必開啟，移動或重新命名筆記時才不會產生斷鏈。
-   - **附件預設存放位置**：建議指定至 `Attachment` 資料夾（與本倉庫 `Attachment/cards/` 等結構對齊）。
-2. **核心外掛程式（Core Plugins）**
-   - **反向連結（Backlinks）**：務必開啟（建議同時開啟「在文件中顯示反向連結」），隨時檢視概念間的雙向脈絡。
-   - **每日筆記（Daily Notes）**：開啟並設定新檔案位置為 `Daily`、日期格式 `YYYY-MM-DD`、範本檔案指向 `Templates/Daily Note Template`（可直接採用本倉庫提供的範本）。
-   - **模板（Templates）**：開啟並完成以下設定：
-     - **範本資料夾位置**：`Templates`
-     - **日期格式**：`YYYY-MM-DD`（Obsidian 內建模板採用 Moment.js 語法，需使用大寫 `YYYY` 與 `DD`；若填小寫 `yyyy-mm-dd` 會無法正確替換年份與日期）
-     - **時間格式**：`HH:mm`（24 小時制）
-   - **其他建議開啟的核心外掛**：**Bases**（檢視 `.base` 資料庫視圖必開）、**屬性檢視（Properties view）**、**外連連結（Outgoing links）**、**大綱（Outline）**、**白板（Canvas）**、**指令面板（Command palette）**、**快速切換器（Quick switcher）**。
-3. **第三方外掛程式（Community Plugins）**
-   - 首次使用時，請先點選「**關閉安全模式（開啟第三方外掛）**」，再點擊「瀏覽（Browse）」搜尋並安裝上方推薦的社群外掛。
-   - 安裝完成後別忘了**將外掛開關切為啟用**；若安裝了 **Templater**，也請記得在 Templater 外掛設定中將範本資料夾同樣指定為 `Templates`。
-4. **外觀與備份（選用但強烈建議）**
-   - **外觀（Appearance）**：可於「主題 → 管理」安裝 **Minimal** 主題，並搭配 **Minimal Theme Settings** 調整舒適的字體與閱讀寬度。
-   - **版本備份**：建議使用 Obsidian Sync、雲端硬碟同步或 Git 定期備份整個 Vault，讓 AI Agent 協作更有安全感。
+> [!TIP]
+> **更新不會動到你的筆記資料**：Skills 安裝在 `.agents/skills/`（或全域 `~/.agents/skills/`），與你的 Obsidian 筆記（`00inbox/`、`01專案/`、`02領域/`、`wiki/`、`Daily/`、`Notes/`、`Templates/` 等）完全分離。唯一需要留意的只有放在 `obsidian-review/scripts/` 內的 Google OAuth 憑證。
+
+### 1. 更新前安全備份（約 30 秒）
+- **備份 Vault**：先執行一次 Git commit 或確認 Obsidian Sync／雲端硬碟已完成同步。
+- **備份 Google OAuth 憑證（僅限有啟用 `obsidian-review` Google 整合者）**：
+  將 `<skill_dir>/scripts/credentials.json` 與 `token.json` 先備份到安全位置（建議直接長期移至 Vault 外，例如 `~/.config/obsidian-review/`，並透過環境變數指向，日後升級永遠不會被覆蓋）：
+  ```bash
+  export GOOGLE_CREDENTIALS_PATH="$HOME/.config/obsidian-review/credentials.json"
+  export GOOGLE_TOKEN_PATH="$HOME/.config/obsidian-review/token.json"
+  ```
+
+### 2. 更新既有 Skills 並補裝新增 Skills
+擇一方式執行即可：
+
+- **方式 A｜請 Agent 協助更新（最簡單）**：
+  在你的 Vault 工作區中對 Agent 輸入：
+  ```text
+  幫我將 gavintux/skills 的所有 Obsidian skills 更新到最新版，並補裝新增的 write-in-my-voice（更新前請先保留 obsidian-review/scripts 裡的 credentials.json 與 token.json）。
+  ```
+- **方式 B｜終端機 `npx skills` 指令**：
+  ```bash
+  # 更新所有已安裝的 Skills 至最新版本
+  npx skills update
+
+  # 補裝本倉庫「新加入」的 Skill（例如 write-in-my-voice），或互動式重新勾選全部 Skills
+  npx skills add gavintux/skills
+  ```
+  > 注意：`npx skills update` 只會更新「原本已安裝」的 Skills；若倉庫新增了全新 Skill（如 `write-in-my-voice`），需再執行一次 `npx skills add gavintux/skills` 補裝。
+
+### 3. 增量補齊新結構與範本（絕不覆蓋舊資料）
+- **補建 `AboutMe` 個人基準檔**：
+  對 Agent 輸入 `幫我初始化個人寫作基準` — `write-in-my-voice` 只會建立缺少的目錄與檔案，**已存在的個人筆記完全保留不覆蓋**。
+- **增量補齊新範本／Bases（選用）**：
+  若想加入新版 [`templates/`](./templates/) 內新增的範本或 `.base` 檔，又不想覆蓋你已修改過的舊範本，於終端機使用 `-n`（no-clobber，略過同名既有檔）：
+  ```bash
+  cp -rn /path/to/gavintux-skills/templates/. "/path/to/YourVault/Templates/"
+  ```
+- **自訂 `SKILL.md` 提醒**：如果你先前手動修改過 `.agents/skills/*/SKILL.md` 裡的客製路徑，建議改將客製化規則寫進 Vault 的 `agent.md`、`02領域/AboutMe/` 或環境變數（如 `OBSIDIAN_VAULT`、`OBSIDIAN_REVIEW_CONTEXT_FILES`），這樣未來每次升級 Skill 都不需重複改檔。
+
+### 4. 升級後快速確認
+- 若有備份 Google OAuth 憑證，放回原位（或確認環境變數）並測試連線：
+  ```bash
+  <skill_dir>/scripts/.venv/bin/python <skill_dir>/scripts/fetch_google_data.py --non-interactive
+  ```
+- 對 Agent 試跑一句不影響資料的指令，確認新版已生效：
+  - `幫我用我的風格潤飾這句話：今天把知識庫系統更新完成，流程順了很多。`
+  - 或在終端機乾跑檢查：`python3 .agents/skills/obsidian-daily-review/scripts/process_inbox.py --vault "." --dry-run`
 
 ---
 
@@ -357,24 +461,16 @@ YourVault/
 
 ```text
 ├── skills/
-│   ├── obsidian-daily-review/       # 每日收件匣靈感彙整
+│   ├── obsidian-daily-review/       # 每日收件匣靈感彙整（含去敏 Apple 捷徑）
 │   ├── obsidian-import-card/        # 名片照片辨識與人脈管理
 │   ├── obsidian-review/             # 日／週／月週期閉環復盤
 │   ├── obsidian-wikilink-expander/  # 雙向連結詞條與空白筆記擴充
-│   └── vault-file-importer/         # 多格式外部檔案轉檔匯入
+│   ├── vault-file-importer/         # 多格式外部檔案轉檔匯入
+│   └── write-in-my-voice/           # 個人風格寫作、差距審計與定稿回寫演化
 └── templates/                       # 初學者開箱範本包（可直接複製至 Vault 的 Templates/）
     ├── Input/                       # 多元學習輸入範本（YouTube、課程、AI、書籍、論文）
     └── Bases/                       # 11 份開箱即用的 Obsidian Bases 資料庫視圖
 ```
-
----
-
-## 環境需求 (Prerequisites)
-
-- **Obsidian**（使用 `Cards.base` 需支援 Obsidian Bases 功能）
-- **Python 3.9+**（多數腳本僅使用標準函式庫）
-- **Node.js 18+**（用於執行 `npx skills` CLI）
-- 任一相容 Agent Skills 的 AI 工具（Claude Code、Gemini CLI、Cursor、Antigravity 等）
 
 ---
 

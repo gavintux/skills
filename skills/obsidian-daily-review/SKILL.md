@@ -1,7 +1,7 @@
 ---
 name: obsidian-daily-review
 description: Scan an Obsidian vault inbox folder to synthesize daily fleeting notes and voice transcripts into a structured Markdown summary with proper-noun calibration, semantic synthesis, SOP candidate tagging, 1-3 high-leverage next actions, incremental same-day appending, and safe archiving. 掃描 Obsidian Vault 暫存收件匣（Inbox），自動彙整指定日期（或當日）的碎片靈感與語音隨記，進行專名校準、語意分析、SOP 候選標註與關聯提煉，產出結構化靈感彙整並安全歸檔，支援同日多次增量追加與歷史日期補彙整。當使用者輸入「彙整今日」「整理今日靈感」「整理收件匣」「daily review」時啟用。
-version: 1.5.0
+version: 1.6.0
 triggers:
   - 彙整今日
   - 整理今日靈感
@@ -20,7 +20,7 @@ triggers:
 - **Vault 根目錄 (`<vault_root>`)**：動態偵測當前工作目錄，或依使用者指定／環境變數 `OBSIDIAN_VAULT` 為準。
 - **收件匣目錄**：預設 `00inbox/`（若目標 Vault 使用 `Inbox/` 或其他收件匣資料夾，自動配合目標 Vault 結構）。
 - **彙整輸出目錄**：預設 `01專案/DailySummaries/`（非 PARA 結構時可改存 `DailySummaries/` 或 `Notes/`）。
-- **選用個人脈絡檔**：若 Vault 內存在個人背景／專名詞表（例如 `AboutMe/`、`Glossary.md`）或屬性與標籤規範檔（例如 `Style Guide.md`），自動讀取作為校準依據；若無則直接參照 Vault 既有筆記。
+- **選用個人脈絡與風格檔**：若 Vault 內存在個人背景／專名詞表（例如 `02領域/AboutMe/Context/`、`Glossary.md`）、個人寫作風格憲法（例如 `02領域/AboutMe/Judgment/我的寫作風格憲法.md`）或屬性與標籤規範檔（例如 `Style Guide.md`），自動讀取作為專名校準與白話語氣依據；若無則直接參照 Vault 既有筆記與下方預設白話規範。
 
 ## 執行流程 (Workflow)
 
@@ -39,7 +39,7 @@ triggers:
    - 若收件匣無符合 `target_date` 的筆記，直接回報：「`{target_date}` 暫存收件匣內無符合條件的靈感筆記」，並立即終止流程，不進行後續寫入或移動操作。
 
 ### 步驟 2：專名校準、語意分析與關聯提煉 (Calibration & Semantic Synthesis)
-對讀取到的筆記（特別是語音轉寫筆記）進行精準蒸餾：
+對讀取到的筆記（特別是語音轉寫筆記）進行精準整理前，若 Vault 內存在 `02領域/AboutMe/Judgment/我的寫作風格憲法.md`，先讀取並套用「對內個人日誌模式」與去 AI 味規範：
 1. **專有名詞與人名校準（防語音誤識）**：
    - 優先參照 Vault 內既有的個人背景／專名詞表與現有筆記檔名，校準常見人名、專案名與單位名稱。
    - 若遇陌生人名或專名有語音同音疑義，保留原讀音並加註 `[待核對]`，全篇維持單一寫法，避免同一名詞在同檔出現多個異體字。
@@ -47,6 +47,10 @@ triggers:
 3. **跨筆記脈絡連結**：找出不同筆記間的潛在重疊點、共同關鍵字或衝突處，並連結至 Vault 既有核心概念（實體優先用 `[[雙向連結]]`，不濫建標籤）。
 4. **SOP／原則沉澱標註**：判斷哪些洞察具備「可重複使用」價值（標準化／替代／刪除），標記為 `SOP 候選` 並建議對應既有筆記，方便晚間 `obsidian-review` 承接。
 5. **高槓桿下一步（Next Actions）**：嚴格聚焦產出 **1～3 項** 最高槓桿、動詞開頭、可立即執行的行動（避免製造冗長待辦清單與晚間復盤重工）。
+6. **白話風格對齊（去顧問黑話與過長段落）**：
+   - `## 🧠 深度洞察與關聯矩陣` 的每條核心主題嚴格控制在 **2～4 句白話短段**，先講重點、句號斷句，避免單段超過 150 字的顧問報告長句。
+   - 遵守去 AI 味禁語規範：禁用「賦能、抓手、閉環、蒸餾、微學習節奏、定錨」等管理學／AI 黑話，並避免連續使用「不是……而是…… / 不僅……更……」排比。
+   - 保留完整實名、專名校準與 `[待核對]` 機制不變（本檔為對內個人知識庫，不須去識別化）。
 
 ### 步驟 3：生成或增量更新結構化筆記 (Generate or Append Synthesis Note)
 - **存放路徑**：`01專案/DailySummaries/`（或目標 Vault 指定目錄）
@@ -87,7 +91,7 @@ run_count: 1
 | [[原筆記名稱]] | 專案 / 概念 / 洞見 / 雜記 | 簡要提煉（已校準專名） | #標準標籤 |
 
 ## 🧠 深度洞察與關聯矩陣
-- **核心主題提煉**：{整合後的 1~2 個主要議題，精簡聚焦}
+- **核心主題提煉**：{整合後的 1~2 個主要議題；每條限 2~4 句白話短段、先講重點、去顧問黑話}
 - **關聯網絡延伸**：{連結至 Vault 既有 `[[筆記]]` 或知識概念}
 - **SOP／原則沉澱候選**：{值得標準化或寫入既有規則檔的洞見；若無則填「無」}
 

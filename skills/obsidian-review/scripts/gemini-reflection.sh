@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# Obsidian 週期復盤執行腳本 (對齊 obsidian-review/SKILL.md v3.1.0)
+# Obsidian 週期復盤執行腳本 (對齊 obsidian-review/SKILL.md v3.2.0)
 # 用法:
 #   ./gemini-reflection.sh [--vault /path/to/vault]                       # 復盤今日 (daily)
 #   ./gemini-reflection.sh [--vault /path/to/vault] daily 2026-12-01      # 復盤指定日期
@@ -142,12 +142,24 @@ if [[ -f "$GOOGLE_SCRIPT" ]]; then
   rm -f "$ERR_LOG"
 fi
 
-# ==================== 3. 載入選用個人脈絡與屬性規範 ====================
+# ==================== 3. 載入選用個人脈絡、判斷原則與寫作風格憲法 ====================
 PERSONAL_CONTEXT=""
 if [[ -n "${OBSIDIAN_REVIEW_CONTEXT_FILES:-}" ]]; then
   IFS=':' read -r -a CTX_ARRAY <<< "$OBSIDIAN_REVIEW_CONTEXT_FILES"
   for rel_ctx in "${CTX_ARRAY[@]}"; do
     [[ -z "$rel_ctx" ]] && continue
+    ctx="$VAULT_ROOT/$rel_ctx"
+    if [[ -f "$ctx" ]]; then
+      PERSONAL_CONTEXT+=$'\n=== Context: '"$rel_ctx"$' ===\n'"$(cat "$ctx")"$'\n'
+    fi
+  done
+else
+  for rel_ctx in \
+    "02領域/AboutMe/Context/我的個性.md" \
+    "02領域/AboutMe/Context/我的簡歷.md" \
+    "02領域/AboutMe/Judgment/我的決策原則.md" \
+    "02領域/AboutMe/Judgment/我的寫作風格憲法.md" \
+    "Notes/目標函數.md"; do
     ctx="$VAULT_ROOT/$rel_ctx"
     if [[ -f "$ctx" ]]; then
       PERSONAL_CONTEXT+=$'\n=== Context: '"$rel_ctx"$' ===\n'"$(cat "$ctx")"$'\n'
